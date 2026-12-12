@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>exPENsive — Headwear | About</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Italic Editorial Serif (Lora) & Clean UI Sans (Plus Jakarta Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            moss: '#595540',
+            sage: '#8A937E',
+            'sage-stone': '#C8C8BC',
+            'olive-band': '#6E7462',
+            taupe: '#8C7568',
+            offwhite: '#F2F2F0',
+            cream: '#F7F0E7',
+            espresso: '#4E321A',
+            charcoal: '#403B35',
+            ink: '#0F0F0E',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Prioritize local Ahsing font file in the same folder */
+    @font-face {
+      font-family: 'AhsingCustom';
+      src:
+        url('Ahsing-Regular.otf') format('opentype'),
+        url('Ahsing-Regular.woff2') format('woff2'),
+        url('Ahsing-Regular.ttf') format('truetype'),
+        local('Ahsing Regular'),
+        local('Ahsing-Regular'),
+        local('Ahsing');
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    /* Brand Wordmark in AhsingCustom */
+    .ahsing-wordmark {
+      font-family: 'AhsingCustom', 'Plus Jakarta Sans', sans-serif;
+      font-weight: normal;
+      color: #0F0F0E;
+      line-height: 0.95;
+      letter-spacing: -0.02em;
+      user-select: none;
+      display: inline-flex;
+      align-items: baseline;
+      white-space: nowrap;
+    }
+
+    /* Emphasize PEN inside exPENsive */
+    .ahsing-wordmark .pen-accent {
+      font-weight: normal;
+      color: #4E321A;
+      font-size: 1.08em;
+      letter-spacing: 0.015em;
+    }
+
+    /* Base body and backdrop */
+    body {
+      background-color: #C9CCB8;
+      color: #403B35;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Tagline styling: clean, non-bold, readable editorial look at 40% opacity */
+    .tagline-arial-bold {
+      font-family: 'Lora', 'Plus Jakarta Sans', Georgia, serif;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      color: rgba(15, 15, 14, 0.4);
+    }
+
+    /* Editorial Serif Headings */
+    .font-head-editorial,
+    .drawer-title {
+      font-family: 'Lora', Georgia, serif;
+      font-style: italic;
+      font-weight: 400;
+      color: #0F0F0E;
+      letter-spacing: -0.02em;
+      word-spacing: 0.03em;
+    }
+
+    /* Glassy Frosted Surfaces */
+    .glass-panel {
+      background: rgba(247, 240, 231, 0.58);
+      backdrop-filter: blur(22px) saturate(112%);
+      -webkit-backdrop-filter: blur(22px) saturate(112%);
+      border: 1px solid rgba(110, 116, 98, 0.30);
+      box-shadow:
+        0 20px 44px -18px rgba(64, 59, 53, 0.18),
+        inset 0 1px 0 0 rgba(242, 242, 240, 0.65);
+    }
+
+    .glass-panel-deep {
+      background: rgba(242, 242, 240, 0.52);
+      backdrop-filter: blur(26px) saturate(110%);
+      -webkit-backdrop-filter: blur(26px) saturate(110%);
+      border: 1px solid rgba(110, 116, 98, 0.28);
+      box-shadow:
+        0 24px 50px -20px rgba(64, 59, 53, 0.2),
+        inset 0 1px 0 0 rgba(247, 240, 231, 0.7);
+    }
+
+    .glass-pill {
+      background: rgba(247, 240, 231, 0.68);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(110, 116, 98, 0.28);
+      box-shadow: inset 0 1px 0 0 rgba(242, 242, 240, 0.65);
+    }
+
+    /* Studio plinth + grounded contact shadow for realistic product presentation */
+    .studio-plinth {
+      background:
+        radial-gradient(ellipse at 50% 24%, rgba(255, 252, 247, 0.92) 0%, rgba(247, 240, 231, 0.65) 58%, rgba(200, 200, 188, 0.42) 100%);
+      border: 1px solid rgba(110, 116, 98, 0.24);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.75),
+        0 10px 24px -14px rgba(64, 59, 53, 0.22);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+    }
+
+    .studio-plinth:hover {
+      transform: translateY(-2px);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.85),
+        0 16px 30px -14px rgba(64, 59, 53, 0.28);
+    }
+
+    .studio-plinth::after {
+      content: "";
+      position: absolute;
+      left: 18%;
+      right: 18%;
+      bottom: 10%;
+      height: 12px;
+      border-radius: 9999px;
+      background: radial-gradient(ellipse at center, rgba(64, 59, 53, 0.26) 0%, rgba(64, 59, 53, 0) 72%);
+      filter: blur(5px);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .studio-cap-img {
+      position: relative;
+      z-index: 2;
+      filter: drop-shadow(0 8px 10px rgba(64, 59, 53, 0.14));
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .studio-plinth:hover .studio-cap-img {
+      transform: scale(1.03);
+    }
+
+    /* Entry transition animation when opening the About page */
+    @keyframes aboutPageEnter {
+      0% {
+        opacity: 0;
+        transform: translateY(20px) scale(0.985);
+        filter: blur(6px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+      }
+    }
+
+    .about-enter {
+      animation: aboutPageEnter 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    /* Subtle pin-dot texture matching the reference bands */
+    .pin-dot-texture {
+      background-image: radial-gradient(rgba(64, 59, 53, 0.14) 1px, transparent 1px);
+      background-size: 28px 18px;
+    }
+
+    /* Ambient floating orbs */
+    @keyframes floatSlow {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(16px, -18px, 0) scale(1.03); }
+    }
+
+    @keyframes floatReverse {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(-18px, 16px, 0) scale(0.98); }
+    }
+
+    .ambient-orb-1 {
+      animation: floatSlow 18s ease-in-out infinite;
+    }
+
+    .ambient-orb-2 {
+      animation: floatReverse 22s ease-in-out infinite;
+    }
+
+    /* Explicit desktop split so the left text column never collapses or clips */
+    .about-split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.5rem;
+      width: 100%;
+    }
+
+    @media (min-width: 1024px) {
+      .about-split-grid {
+        grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+        gap: 2.25rem;
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-espresso selection:text-offwhite relative min-h-dvh flex flex-col justify-between overflow-x-hidden">
+
+  <!-- Ambient Muted Sage-Stone & Olive Band Backdrop -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden -z-10">
+    <div class="absolute inset-0"
+         style="background: linear-gradient(180deg, #6E7462 0%, #6E7462 11%, #999E8D 20%, #C8C8BC 31%, #C8C8BC 69%, #999E8D 80%, #6E7462 89%, #6E7462 100%);"></div>
+    <div class="absolute inset-0 pin-dot-texture opacity-70"></div>
+
+    <div class="ambient-orb-1 absolute -top-24 -left-24 w-[28rem] h-[28rem] sm:w-[40rem] sm:h-[40rem] rounded-full opacity-30 blur-3xl"
+         style="background: radial-gradient(circle, #595540 0%, rgba(89,85,64,0) 72%);"></div>
+
+    <div class="ambient-orb-2 absolute top-1/3 -right-24 w-[28rem] h-[28rem] sm:w-[38rem] sm:h-[38rem] rounded-full opacity-40 blur-3xl"
+         style="background: radial-gradient(circle, #8A937E 0%, rgba(138,147,126,0) 72%);"></div>
+
+    <div class="ambient-orb-1 absolute -bottom-32 left-1/4 w-[32rem] h-[32rem] rounded-full opacity-25 blur-3xl"
+         style="background: radial-gradient(circle, #6E7462 0%, rgba(110,116,98,0) 70%);"></div>
+  </div>
+
+  <!-- Minimal Top Header Bar -->
+  <header class="pt-3 sm:pt-5 px-4 sm:px-8 z-30 shrink-0">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
+      <a href="index.html" title="Return to exPENsive"
+         class="flex items-center justify-center hover:opacity-95 transition-opacity cursor-pointer shrink-0">
+        <img
+          src="cap.png"
+          alt="exPENsive Cap"
+          class="w-12 h-12 sm:w-16 sm:h-16 rounded-2xl object-cover shrink-0 shadow-sm"
+          onerror="this.src='https://placehold.co/128x128/C8C8BC/403B35?text=CAP'"
+        />
+      </a>
+
+      <div class="flex items-center gap-2 sm:gap-2.5">
+        <span class="glass-pill px-3 sm:px-3.5 py-1.5 rounded-full text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-moss font-medium">
+          About Page
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Area: Generous separation above bottom navigation & desktop/mobile-safe layout -->
+  <main class="flex-1 flex items-center justify-center px-4 sm:px-8 pt-3 sm:pt-4 pb-24 sm:pb-28">
+    <div class="about-enter max-w-7xl mx-auto w-full">
+
+      <!-- Main Outer About Box -->
+      <section aria-label="About exPENsive"
+               class="glass-panel rounded-[1.75rem] sm:rounded-[2.25rem] p-5 sm:p-8 lg:p-10 w-full">
+
+        <div class="about-split-grid">
+
+          <!-- Left Column: About Copy -->
+          <div class="flex flex-col justify-between min-w-0">
+            <div>
+              <div class="mb-3 sm:mb-4">
+                <span class="glass-pill px-3.5 py-1.5 rounded-full text-[11px] uppercase tracking-[0.22em] text-moss font-medium inline-flex items-center gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-espresso"></span>
+                  About // Brand Ethos
+                </span>
+              </div>
+
+              <!-- Wordmark in place of the large headline -->
+              <h1 class="mb-3 sm:mb-4">
+                <span class="ahsing-wordmark text-4xl sm:text-6xl lg:text-6xl xl:text-7xl leading-none" aria-label="exPENsive">
+                  <span>ex</span><span class="pen-accent">PEN</span><span>sive</span>
+                </span>
+              </h1>
+
+              <!-- Taglines preserved -->
+              <div class="mb-3 sm:mb-4 space-y-0.5">
+                <p class="tagline-arial-bold text-xs sm:text-sm">
+                  Expensive taste. Casual wear.
+                </p>
+                <p class="tagline-arial-bold text-xs sm:text-sm">
+                  Lowkey, high standards.
+                </p>
+              </div>
+
+              <!-- Updated Headwear Collection Copy -->
+              <p class="text-xs sm:text-sm text-charcoal/85 leading-relaxed">
+                Discover effortless style with exPENsive Headwear — where minimalist design meets vintage-inspired streetwear. Crafted with unique details, muted colors, and quality finishes, each piece adds a subtle yet distinctive touch to your everyday look. Simple, timeless, and made to stand out.
+              </p>
+            </div>
+
+            <!-- Action Row: Explore Products button -->
+            <div class="pt-4 mt-5 border-t border-taupe/20 flex items-center justify-between gap-4">
+              <a href="shop.html"
+                 class="bg-espresso hover:bg-moss text-offwhite text-xs uppercase tracking-[0.18em] font-medium px-6 py-3 rounded-full transition-all duration-300 text-center">
+                Explore Products
+              </a>
+              <span class="text-[11px] uppercase tracking-[0.18em] text-taupe hidden sm:inline">
+                EXPENSIVE HEADWEAR
+              </span>
+            </div>
+          </div>
+
+          <!-- Right Column: Realistic Studio-Lit Uncropped Product Sample Photos (c1, c2, c3, c4) -->
+          <div class="glass-panel-deep rounded-[1.5rem] sm:rounded-[1.75rem] p-3.5 sm:p-5 flex flex-col justify-center min-w-0">
+            <div class="grid grid-cols-2 gap-3 sm:gap-4 w-full">
+
+              <div class="studio-plinth relative rounded-2xl p-2.5 sm:p-3 flex items-center justify-center overflow-hidden aspect-[4/3]">
+                <img
+                  src="c1.png"
+                  alt="exPENsive Headwear Sample c1"
+                  class="studio-cap-img w-full h-full object-contain select-none"
+                  onerror="this.src='https://placehold.co/320x240/F7F0E7/403B35?text=c1.png'"
+                />
+              </div>
+
+              <div class="studio-plinth relative rounded-2xl p-2.5 sm:p-3 flex items-center justify-center overflow-hidden aspect-[4/3]">
+                <img
+                  src="c2.png"
+                  alt="exPENsive Headwear Sample c2"
+                  class="studio-cap-img w-full h-full object-contain select-none"
+                  onerror="this.src='https://placehold.co/320x240/F7F0E7/403B35?text=c2.png'"
+                />
+              </div>
+
+              <div class="studio-plinth relative rounded-2xl p-2.5 sm:p-3 flex items-center justify-center overflow-hidden aspect-[4/3]">
+                <img
+                  src="c3.png"
+                  alt="exPENsive Headwear Sample c3"
+                  class="studio-cap-img w-full h-full object-contain select-none"
+                  onerror="this.src='https://placehold.co/320x240/F7F0E7/403B35?text=c3.png'"
+                />
+              </div>
+
+              <div class="studio-plinth relative rounded-2xl p-2.5 sm:p-3 flex items-center justify-center overflow-hidden aspect-[4/3]">
+                <img
+                  src="c4.png"
+                  alt="exPENsive Headwear Sample c4"
+                  class="studio-cap-img w-full h-full object-contain select-none"
+                  onerror="this.src='https://placehold.co/320x240/F7F0E7/403B35?text=c4.png'"
+                />
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Compact Bottom Navigation Bar -->
+  <footer class="fixed bottom-3 sm:bottom-5 inset-x-0 z-40 px-4 sm:px-8 pointer-events-none">
+    <nav aria-label="Primary Bottom Navigation"
+         class="pointer-events-auto max-w-[320px] mx-auto glass-panel rounded-full px-3 py-2 flex items-center justify-center gap-2 transition-all duration-300">
+      <a href="index.html"
+         class="px-3.5 py-1.5 rounded-full text-xs uppercase tracking-[0.18em] text-charcoal/85 hover:text-espresso font-medium transition-all duration-300">
+        Home
+      </a>
+      <a href="about.html" aria-current="page"
+         class="px-3.5 py-1.5 rounded-full text-xs uppercase tracking-[0.18em] font-medium transition-all duration-300 bg-espresso text-offwhite">
+        About
+      </a>
+      <a href="shop.html"
+         class="px-3.5 py-1.5 rounded-full text-xs uppercase tracking-[0.18em] text-charcoal/85 hover:text-espresso font-medium transition-all duration-300">
+        Shop
+      </a>
+    </nav>
+  </footer>
+
+</body>
+</html>

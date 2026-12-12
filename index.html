@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>exPENsive — Headwear | Opening & Homepage</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Italic Editorial Serif (Lora) & Clean UI Sans (Plus Jakarta Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            moss: '#595540',
+            sage: '#8A937E',
+            'sage-stone': '#C8C8BC',
+            'olive-band': '#6E7462',
+            taupe: '#8C7568',
+            offwhite: '#F2F2F0',
+            cream: '#F7F0E7',
+            espresso: '#4E321A',
+            charcoal: '#403B35',
+            ink: '#0F0F0E',
+          },
+        },
+      },
+    };
+  </script>
+    <style>
+    /* Prioritize your downloaded local Ahsing font file in the same folder as index.html */
+    @font-face {
+      font-family: 'AhsingCustom';
+      src:
+        url('Ahsing-Regular.otf') format('opentype'),
+        url('Ahsing-Regular.woff2') format('woff2'),
+        url('Ahsing-Regular.ttf') format('truetype'),
+        local('Ahsing Regular'),
+        local('Ahsing-Regular'),
+        local('Ahsing');
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    /* Brand Wordmark in AhsingCustom */
+    .ahsing-wordmark {
+      font-family: 'AhsingCustom', 'Plus Jakarta Sans', sans-serif;
+      font-weight: normal;
+      color: #0F0F0E;
+      line-height: 0.95;
+      letter-spacing: -0.02em;
+      user-select: none;
+      display: inline-flex;
+      align-items: baseline;
+      white-space: nowrap;
+    }
+
+    /* Emphasize PEN inside exPENsive */
+    .ahsing-wordmark .pen-accent {
+      font-weight: normal;
+      color: #4E321A;
+      font-size: 1.08em;
+      letter-spacing: 0.015em;
+    }
+
+    /* Muted sage-stone center + deep olive-sage band backdrop */
+    body {
+      background-color: #C9CCB8;
+      color: #403B35;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Lock opening state to a single viewport without vertical scrolling */
+    body.opening-locked {
+      height: 100dvh;
+      max-height: 100dvh;
+      overflow: hidden;
+    }
+
+    /* Tagline styling: clean, non-bold, readable editorial look at 40% opacity */
+    .tagline-arial-bold {
+      font-family: 'Lora', 'Plus Jakarta Sans', Georgia, serif;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      color: rgba(15, 15, 14, 0.4);
+    }
+
+    /* Solid Black Italic Editorial Serif Headings & Titles */
+    .font-head-editorial,
+    .hero-headline,
+    .card-title,
+    .drawer-title {
+      font-family: 'Lora', Georgia, serif;
+      font-style: italic;
+      font-weight: 400;
+      color: #0F0F0E;
+      letter-spacing: -0.02em;
+      word-spacing: 0.03em;
+    }
+
+    /* Glassy2 Frosted Surfaces */
+    .glassy2,
+    .glass-panel {
+      background: rgba(247, 240, 231, 0.56);
+      backdrop-filter: blur(22px) saturate(112%);
+      -webkit-backdrop-filter: blur(22px) saturate(112%);
+      border: 1px solid rgba(110, 116, 98, 0.30);
+      box-shadow:
+        0 20px 44px -18px rgba(64, 59, 53, 0.18),
+        inset 0 1px 0 0 rgba(242, 242, 240, 0.65);
+    }
+
+    .glass-panel-deep {
+      background: rgba(242, 242, 240, 0.50);
+      backdrop-filter: blur(26px) saturate(110%);
+      -webkit-backdrop-filter: blur(26px) saturate(110%);
+      border: 1px solid rgba(110, 116, 98, 0.28);
+      box-shadow:
+        0 24px 50px -20px rgba(64, 59, 53, 0.2),
+        inset 0 1px 0 0 rgba(247, 240, 231, 0.7);
+    }
+
+    .glass-pill {
+      background: rgba(247, 240, 231, 0.68);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(110, 116, 98, 0.28);
+      box-shadow: inset 0 1px 0 0 rgba(242, 242, 240, 0.65);
+    }
+
+    /* Smooth View State Transitions (Opening <-> Homepage) */
+    .view-stage {
+      transition:
+        opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 1.1s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes openingSettle {
+      0% {
+        opacity: 0;
+        transform: translateY(14px) scale(0.988);
+        filter: blur(4px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+      }
+    }
+
+    @keyframes taglineFade {
+      0% {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .opening-card-animate {
+      animation: openingSettle 1.15s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .tagline-stagger-1 {
+      animation: taglineFade 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both;
+    }
+
+    .tagline-stagger-2 {
+      animation: taglineFade 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.42s both;
+    }
+
+    .view-hidden-up {
+      opacity: 0;
+      transform: translateY(-18px) scale(0.985);
+      filter: blur(6px);
+      pointer-events: none;
+      position: absolute;
+      inset: 0;
+    }
+
+    .view-hidden-down {
+      opacity: 0;
+      transform: translateY(22px) scale(0.985);
+      filter: blur(6px);
+      pointer-events: none;
+      position: absolute;
+      inset: 0;
+    }
+
+    .view-active {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      filter: blur(0px);
+      pointer-events: auto;
+      position: relative;
+    }
+
+    /* Ambient muted organic orbs behind glass */
+    @keyframes floatSlow {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(16px, -18px, 0) scale(1.03); }
+    }
+
+    @keyframes floatReverse {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(-18px, 16px, 0) scale(0.98); }
+    }
+
+    .ambient-orb-1 {
+      animation: floatSlow 18s ease-in-out infinite;
+    }
+
+    .ambient-orb-2 {
+      animation: floatReverse 22s ease-in-out infinite;
+    }
+
+    /* Subtle pin-dot texture matching the reference bands */
+    .pin-dot-texture {
+      background-image: radial-gradient(rgba(64, 59, 53, 0.14) 1px, transparent 1px);
+      background-size: 28px 18px;
+    }
+
+    /* Smooth cap color transitions */
+    .cap-fill {
+      transition: fill 0.45s cubic-bezier(0.22, 1, 0.36, 1), stroke 0.45s ease;
+    }
+
+    /* Blend logo artwork smoothly onto sage-stone backdrop while keeping Ahsing fallback ready */
+    .opening-logo-img {
+      mix-blend-mode: multiply;
+      filter: contrast(1.06);
+    }
+  </style>
+</head>
+<body class="opening-locked antialiased selection:bg-espresso selection:text-offwhite relative h-dvh max-h-dvh flex flex-col justify-between overflow-hidden">
+
+  <!-- Ambient Muted Sage-Stone & Olive Band Backdrop -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden -z-10">
+    <!-- Top and bottom olive-green bands (#6E7462) framing a light warm sage-stone center (#C8C8BC) -->
+    <div class="absolute inset-0"
+         style="background: linear-gradient(180deg, #6E7462 0%, #6E7462 11%, #999E8D 20%, #C8C8BC 31%, #C8C8BC 69%, #999E8D 80%, #6E7462 89%, #6E7462 100%);"></div>
+    <div class="absolute inset-0 pin-dot-texture opacity-70"></div>
+
+    <!-- Muted Olive Moss Orb (#595540) -->
+    <div class="ambient-orb-1 absolute -top-24 -left-24 w-[28rem] h-[28rem] sm:w-[40rem] sm:h-[40rem] rounded-full opacity-30 blur-3xl"
+         style="background: radial-gradient(circle, #595540 0%, rgba(89,85,64,0) 72%);"></div>
+
+    <!-- Soft Sage Stone Mist Orb -->
+    <div class="ambient-orb-2 absolute top-1/3 -right-24 w-[28rem] h-[28rem] sm:w-[38rem] sm:h-[38rem] rounded-full opacity-40 blur-3xl"
+         style="background: radial-gradient(circle, #8A937E 0%, rgba(138,147,126,0) 72%);"></div>
+
+    <!-- Warm Earthy Olive-Taupe Grounding Orb -->
+    <div class="ambient-orb-1 absolute -bottom-32 left-1/4 w-[32rem] h-[32rem] rounded-full opacity-25 blur-3xl"
+         style="background: radial-gradient(circle, #6E7462 0%, rgba(110,116,98,0) 70%);"></div>
+  </div>
+
+  <!-- Minimal Top Header Bar -->
+  <header class="pt-4 sm:pt-6 px-4 sm:px-8 z-30 shrink-0">
+    <div class="max-w-6xl mx-auto flex items-center justify-between">
+      <button type="button" id="topBrandBtn" title="Return to Opening"
+              class="flex items-center justify-center hover:opacity-95 transition-opacity cursor-pointer group shrink-0">
+        <!-- Product-sized cap preview so the cap detail is clearly visible without breaking the header -->
+        <img
+          src="cap.png"
+          alt="exPENsive Cap"
+          class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl object-cover shrink-0 shadow-sm"
+        />
+      </button>
+
+      <div class="flex items-center gap-2.5">
+        <span id="viewStateBadge" class="glass-pill px-3.5 py-1.5 rounded-full text-[11px] uppercase tracking-[0.2em] text-moss font-medium">
+          Opening Gate
+        </span>
+        <button type="button" id="returnOpeningBtn"
+                class="hidden glass-pill hover:bg-espresso hover:text-offwhite text-charcoal text-[11px] uppercase tracking-[0.18em] font-medium px-3.5 py-1.5 rounded-full transition-colors cursor-pointer">
+          Opening
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Stage Wrapper: Holds Opening and Homepage Views -->
+  <main id="mainStage" class="flex-1 min-h-0 flex items-center justify-center px-4 sm:px-8 py-2 sm:py-4 relative overflow-hidden">
+    <div class="max-w-6xl mx-auto w-full h-full max-h-full relative flex items-center justify-center">
+
+      <!-- 1. OPENING VIEW ("opening" state — initial load, locked to 100dvh with zero scroll) -->
+      <section id="openingView" aria-label="Brand Opening" class="view-stage view-active w-full h-full flex items-center justify-center overflow-hidden">
+          <!-- Centered EXPENSIVE HEADWEAR Label, AhsingCustom Wordmark, and Taglines -->
+          <div class="opening-card-animate flex flex-col items-center justify-center text-center shrink-0 px-4">
+            <span class="glass-pill px-4 py-1.5 rounded-full text-[11px] sm:text-xs uppercase tracking-[0.24em] text-moss font-medium inline-flex items-center gap-2 mb-5 sm:mb-6">
+              <span class="w-1.5 h-1.5 rounded-full bg-espresso"></span>
+              EXPENSIVE HEADWEAR
+            </span>
+
+            <!-- Centered AhsingCustom wordmark -->
+            <h1 id="openingWordmarkFallback" class="ahsing-wordmark text-6xl sm:text-8xl md:text-[6.75rem] lg:text-[8.5rem] leading-none" aria-label="exPENsive">
+              <span>ex</span><span class="pen-accent">PEN</span><span>sive</span>
+            </h1>
+
+            <!-- Taglines: clean, non-bold, readable, and compact at 40% transparency -->
+            <p class="tagline-arial-bold tagline-stagger-1 text-xs sm:text-sm md:text-base mt-5 sm:mt-6 leading-relaxed">
+              Expensive taste. Casual wear.
+            </p>
+            <p class="tagline-arial-bold tagline-stagger-2 text-xs sm:text-sm md:text-[0.95rem] mt-1 leading-relaxed">
+              Lowkey, high standards.
+            </p>
+          </div>
+      </section>
+
+      <!-- 2. HOMEPAGE VIEW ("home" state — revealed when HOME is clicked) -->
+      <section id="homeView" aria-label="Homepage" class="view-stage view-hidden-down w-full max-h-full overflow-y-auto py-1">
+        <div class="w-full grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
+
+          <!-- Left Editorial Glass Card (7 Columns) -->
+          <div class="lg:col-span-7 glass-panel rounded-[2rem] p-7 sm:p-11 lg:p-14 flex flex-col justify-between relative overflow-hidden">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-7">
+              <span class="glass-pill px-3.5 py-1.5 rounded-full text-[11px] uppercase tracking-[0.22em] text-moss font-medium inline-flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-espresso"></span>
+                Homepage // Drop 01
+              </span>
+              <span class="tagline-arial-bold text-xs sm:text-sm">
+                Expensive taste. Casual wear.
+              </span>
+            </div>
+
+            <div class="my-auto py-3">
+              <p class="text-xs uppercase tracking-[0.24em] text-espresso mb-3 font-medium">
+                Quietly Loud &bull; Ironically Priced
+              </p>
+              <h2 class="hero-headline font-head-editorial text-4xl sm:text-5xl xl:text-[3.85rem] leading-[1.1] text-ink mb-5">
+                Looks exPENsive.<br />
+                Actually isn&rsquo;t.
+              </h2>
+              <p class="tagline-arial-bold text-xs sm:text-sm mb-3">
+                Lowkey, high standards.
+              </p>
+              <p class="text-sm sm:text-base text-charcoal/85 max-w-md leading-relaxed">
+                Architectural headwear in muted sage-stone, olive moss, and warm espresso. Crafted with heavyweight brushed twill and zero luxury markup.
+              </p>
+            </div>
+
+            <div class="pt-7 mt-5 border-t border-taupe/20 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div class="flex flex-wrap items-center gap-3">
+                <button type="button" id="addHeroCapBtn" class="bg-espresso hover:bg-moss text-offwhite text-xs uppercase tracking-[0.18em] font-medium px-6 py-3.5 rounded-full transition-all duration-300 text-center cursor-pointer">
+                  Add Cap &mdash; $68
+                </button>
+                <a href="shop.html" class="glass-pill hover:border-espresso text-charcoal text-xs uppercase tracking-[0.18em] font-medium px-6 py-3.5 rounded-full transition-all duration-300 text-center">
+                  Enter Shop
+                </a>
+              </div>
+
+              <div class="text-[11px] uppercase tracking-[0.18em] text-taupe">
+                420 GSM Twill &bull; Small Batch
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Interactive Headwear Emblem & Palette Switcher Glass Card (5 Columns) -->
+          <div class="lg:col-span-5 glass-panel-deep rounded-[2rem] p-7 sm:p-10 flex flex-col justify-between relative overflow-hidden">
+            <div class="flex items-center justify-between text-xs uppercase tracking-[0.2em] text-charcoal/75">
+              <span>Palette Study</span>
+              <span id="heroColorLabel" class="font-medium text-espresso">Olive Moss</span>
+            </div>
+
+            <div class="my-6 flex-1 flex flex-col items-center justify-center relative">
+              <div class="w-56 h-56 sm:w-60 sm:h-60 rounded-full border border-taupe/25 flex items-center justify-center relative">
+                <div class="w-48 h-48 sm:w-52 sm:h-52 rounded-full border border-dashed border-moss/25 flex items-center justify-center">
+                  <svg id="heroCapSvg" viewBox="0 0 360 230" class="w-full max-w-[250px] h-auto transition-transform duration-500 hover:scale-[1.03]" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="exPENsive Headwear Silhouette">
+                    <rect x="171" y="28" width="18" height="8" rx="4" class="cap-fill" id="capButton" fill="#4E321A" />
+                    <path id="capCrown" class="cap-fill" d="M76 142C76 80 120 35 180 35C240 35 284 80 284 142H76Z" fill="#595540" />
+                    <path d="M180 35C162 72 156 108 156 142" stroke="#F7F0E7" stroke-opacity="0.28" stroke-width="1.2" stroke-dasharray="3 3" />
+                    <path d="M180 35C198 72 204 108 204 142" stroke="#F7F0E7" stroke-opacity="0.28" stroke-width="1.2" stroke-dasharray="3 3" />
+                    <circle cx="132" cy="76" r="2.5" stroke="#F7F0E7" stroke-opacity="0.45" stroke-width="1.2" />
+                    <circle cx="228" cy="76" r="2.5" stroke="#F7F0E7" stroke-opacity="0.45" stroke-width="1.2" />
+
+                    <!-- Live AhsingCustom Wordmark Embedded inside Cap Crown -->
+                    <g id="capEmbroideryGroup" fill="#F7F0E7">
+                      <text id="capEmbroideryText" x="180" y="108" text-anchor="middle"
+                            font-family="'AhsingCustom', 'Plus Jakarta Sans', sans-serif"
+                            font-size="22" font-weight="500" letter-spacing="-0.02em">
+                        <tspan>ex</tspan><tspan id="capEmbroideryPen" font-weight="700" fill="#E6DEC8">PEN</tspan><tspan>sive</tspan>
+                      </text>
+                    </g>
+
+                    <path id="capBrim" class="cap-fill" d="M62 142C62 136 112 131 180 131C248 131 298 136 298 142C306 156 272 174 180 174C88 174 54 156 62 142Z" fill="#4E321A" />
+                    <path d="M74 148C105 162 255 162 286 148" stroke="#F7F0E7" stroke-opacity="0.25" stroke-width="1.2" stroke-dasharray="3 3" />
+                  </svg>
+                </div>
+              </div>
+
+              <!-- Interactive Colorway Mood Switcher -->
+              <div class="mt-5 flex items-center gap-3 glass-pill px-4 py-2 rounded-full">
+                <button type="button" data-color="moss" aria-label="Olive Moss tone"
+                        class="swatch-btn w-6 h-6 rounded-full bg-moss ring-2 ring-offset-2 ring-offset-cream ring-espresso transition-transform scale-110 cursor-pointer"></button>
+                <button type="button" data-color="taupe" aria-label="Warm Taupe tone"
+                        class="swatch-btn w-6 h-6 rounded-full bg-taupe ring-offset-2 ring-offset-cream transition-transform hover:scale-110 cursor-pointer"></button>
+                <button type="button" data-color="espresso" aria-label="Deep Espresso tone"
+                        class="swatch-btn w-6 h-6 rounded-full bg-espresso ring-offset-2 ring-offset-cream transition-transform hover:scale-110 cursor-pointer"></button>
+              </div>
+            </div>
+
+            <div class="glass-pill rounded-2xl p-4 flex items-center justify-between gap-4">
+              <div>
+                <p class="card-title font-head-editorial text-xl text-ink leading-tight">
+                  Drop 01 Archive
+                </p>
+                <p class="text-xs text-taupe mt-0.5">Three silhouettes &bull; Limited run</p>
+              </div>
+              <a href="shop.html" class="text-[11px] uppercase tracking-[0.18em] font-medium text-espresso hover:text-moss transition-colors whitespace-nowrap">
+                View Shop &rarr;
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Compact Bottom Navigation Bar: HOME opens Homepage View, ABOUT links to about.html -->
+  <footer class="sticky bottom-3 sm:bottom-5 inset-x-0 z-40 px-4 sm:px-8 pb-1 shrink-0">
+    <nav id="bottomNav" aria-label="Primary Bottom Navigation"
+         class="opening-compact max-w-[240px] mx-auto glass-panel rounded-full px-3 py-2 flex items-center justify-center gap-2 transition-all duration-300">
+
+      <!-- HOME Trigger -->
+      <button type="button" id="navHomeBtn"
+              class="px-4 py-1.5 rounded-full text-xs uppercase tracking-[0.18em] font-medium transition-all duration-300 cursor-pointer bg-espresso text-offwhite">
+        Home
+      </button>
+
+      <!-- ABOUT Link to separate about.html -->
+      <a href="about.html" target="_self" id="navAboutLink"
+         class="px-4 py-1.5 rounded-full text-xs uppercase tracking-[0.18em] text-charcoal/85 hover:text-espresso font-medium transition-all duration-300">
+        About
+      </a>
+
+      <!-- SHOP Link (Shown once navigated past opening gate) -->
+      <a href="shop.html" id="navShopLink"
+         class="hidden px-3.5 py-1.5 rounded-full text-xs uppercase tracking-[0.18em] text-charcoal/85 hover:text-espresso font-medium transition-colors">
+        Shop
+      </a>
+
+      <!-- BAG Drawer Trigger (Shown once navigated past opening gate) -->
+      <button type="button" id="openBagBtn"
+              class="hidden glass-pill hover:bg-espresso hover:text-offwhite text-charcoal text-xs uppercase tracking-[0.16em] font-medium px-3.5 py-1.5 rounded-full transition-all duration-300 items-center gap-1.5 cursor-pointer">
+        <span>Bag</span>
+        <span class="opacity-70">(<span id="bagCountBadge">0</span>)</span>
+      </button>
+    </nav>
+  </footer>
+
+  <!-- Slide-Over Glass Bag Drawer (Synced via localStorage 'expensive_cart') -->
+  <div id="bagBackdrop" class="fixed inset-0 bg-charcoal/30 backdrop-blur-xs z-50 hidden opacity-0 transition-opacity duration-300"></div>
+  <aside id="bagDrawer" aria-label="Shopping Bag" class="fixed top-3 right-3 bottom-3 w-[calc(100%-1.5rem)] max-w-md glass-panel bg-cream/90 rounded-[2rem] z-50 translate-x-[110%] transition-transform duration-300 ease-out flex flex-col justify-between p-6 sm:p-8">
+    <div>
+      <div class="flex items-center justify-between pb-5 border-b border-taupe/20">
+        <div class="flex items-center gap-3">
+          <span class="ahsing-wordmark text-xl sm:text-2xl" aria-label="exPENsive">
+            <span>ex</span><span class="pen-accent">PEN</span><span>sive</span>
+          </span>
+          <h2 class="drawer-title font-head-editorial text-2xl text-ink leading-none">
+            Bag
+          </h2>
+        </div>
+        <button id="closeBagBtn" class="glass-pill w-9 h-9 rounded-full flex items-center justify-center text-charcoal hover:text-espresso cursor-pointer" aria-label="Close bag">
+          &times;
+        </button>
+      </div>
+
+      <div id="bagItemsList" class="py-6 space-y-4 max-h-[55vh] overflow-y-auto">
+        <p class="text-xs text-taupe italic text-center py-12">Your bag is currently empty.</p>
+      </div>
+    </div>
+
+    <div class="pt-5 border-t border-taupe/20 space-y-4">
+      <div class="flex items-center justify-between text-sm">
+        <span class="text-charcoal/75 uppercase tracking-[0.16em] text-xs">Subtotal</span>
+        <span id="bagSubtotal" class="font-medium text-espresso text-base">$0 USD</span>
+      </div>
+      <a href="shop.html" id="checkoutBtn" class="block text-center w-full bg-espresso hover:bg-moss text-offwhite text-xs uppercase tracking-[0.18em] font-medium py-4 rounded-full transition-colors cursor-pointer">
+        Explore Shop
+      </a>
+    </div>
+  </aside>
+
+  <!-- Subtle Floating Toast Notification -->
+  <div id="toast" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 glass-pill bg-cream/95 px-5 py-3 rounded-full text-xs text-charcoal shadow-lg opacity-0 pointer-events-none transition-all duration-300 translate-y-2 flex items-center gap-2.5">
+    <span class="w-2 h-2 rounded-full bg-espresso"></span>
+    <span id="toastMessage">Updated bag</span>
+  </div>
+
+  <script>
+    // --- 1. Opening Gate <-> Homepage State Transitions ---
+    let currentStage = 'opening'; // 'opening' | 'home'
+
+    const openingView = document.getElementById('openingView');
+    const homeView = document.getElementById('homeView');
+    const navHomeBtn = document.getElementById('navHomeBtn');
+    const navShopLink = document.getElementById('navShopLink');
+    const openBagBtn = document.getElementById('openBagBtn');
+    const bottomNav = document.getElementById('bottomNav');
+    const viewStateBadge = document.getElementById('viewStateBadge');
+    const returnOpeningBtn = document.getElementById('returnOpeningBtn');
+    const topBrandBtn = document.getElementById('topBrandBtn');
+
+    function setNavActiveState(stage) {
+      if (stage === 'opening') {
+        navHomeBtn.classList.remove('text-charcoal/85', 'hover:text-espresso');
+        navHomeBtn.classList.add('bg-espresso', 'text-offwhite');
+        bottomNav.classList.remove('max-w-3xl', 'justify-between', 'sm:px-6');
+        bottomNav.classList.add('max-w-[240px]', 'justify-center');
+        navShopLink.classList.add('hidden');
+        openBagBtn.classList.add('hidden');
+        openBagBtn.classList.remove('flex');
+      } else {
+        navHomeBtn.classList.remove('text-charcoal/85', 'hover:text-espresso');
+        navHomeBtn.classList.add('bg-espresso', 'text-offwhite');
+        bottomNav.classList.remove('max-w-[240px]', 'justify-center');
+        bottomNav.classList.add('max-w-3xl', 'justify-between', 'sm:px-6');
+        navShopLink.classList.remove('hidden');
+        openBagBtn.classList.remove('hidden');
+        openBagBtn.classList.add('flex');
+      }
+    }
+
+    function transitionToStage(targetStage) {
+      if (targetStage === currentStage) return;
+      currentStage = targetStage;
+      setNavActiveState(targetStage);
+
+      if (targetStage === 'home') {
+        document.body.classList.remove('opening-locked', 'h-dvh', 'max-h-dvh', 'overflow-hidden');
+        document.body.classList.add('min-h-screen');
+
+        openingView.classList.remove('view-active');
+        openingView.classList.add('view-hidden-up');
+
+        homeView.classList.remove('view-hidden-down', 'view-hidden-up');
+        homeView.classList.add('view-active');
+
+        viewStateBadge.textContent = 'Homepage';
+        returnOpeningBtn.classList.remove('hidden');
+      } else {
+        document.body.classList.add('opening-locked', 'h-dvh', 'max-h-dvh', 'overflow-hidden');
+        document.body.classList.remove('min-h-screen');
+        window.scrollTo({ top: 0, behavior: 'instant' });
+
+        homeView.classList.remove('view-active');
+        homeView.classList.add('view-hidden-down');
+
+        openingView.classList.remove('view-hidden-up', 'view-hidden-down');
+        openingView.classList.add('view-active');
+
+        viewStateBadge.textContent = 'Opening Gate';
+        returnOpeningBtn.classList.add('hidden');
+      }
+    }
+
+    // Bottom HOME trigger reveals Homepage View
+    navHomeBtn.addEventListener('click', () => {
+      transitionToStage('home');
+    });
+
+    // Return to Opening view from Homepage header controls
+    returnOpeningBtn.addEventListener('click', () => {
+      transitionToStage('opening');
+    });
+
+    topBrandBtn.addEventListener('click', () => {
+      if (currentStage !== 'opening') {
+        transitionToStage('opening');
+      }
+    });
+
+    // --- 2. Interactive Hero Cap Mood Switcher (Olive, Taupe, Espresso) ---
+    const colorways = {
+      moss: {
+        name: 'Olive Moss',
+        crown: '#595540',
+        brim: '#4E321A',
+        button: '#4E321A',
+        logoFill: '#F7F0E7',
+      },
+      taupe: {
+        name: 'Warm Taupe',
+        crown: '#8C7568',
+        brim: '#595540',
+        button: '#595540',
+        logoFill: '#F7F0E7',
+      },
+      espresso: {
+        name: 'Deep Espresso',
+        crown: '#4E321A',
+        brim: '#403B35',
+        button: '#8C7568',
+        logoFill: '#F7F0E7',
+      },
+    };
+
+    const capCrown = document.getElementById('capCrown');
+    const capBrim = document.getElementById('capBrim');
+    const capButton = document.getElementById('capButton');
+    const capEmbroideryGroup = document.getElementById('capEmbroideryGroup');
+    const capEmbroideryPen = document.getElementById('capEmbroideryPen');
+    const heroColorLabel = document.getElementById('heroColorLabel');
+    const swatchBtns = document.querySelectorAll('.swatch-btn');
+
+    let activeColorKey = 'moss';
+
+    swatchBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.getAttribute('data-color');
+        const theme = colorways[key];
+        if (!theme) return;
+
+        activeColorKey = key;
+        capCrown.setAttribute('fill', theme.crown);
+        capBrim.setAttribute('fill', theme.brim);
+        capButton.setAttribute('fill', theme.button);
+        if (capEmbroideryGroup) {
+          const textEl = capEmbroideryGroup.querySelector('text');
+          if (textEl) textEl.setAttribute('fill', theme.logoFill);
+        }
+        if (capEmbroideryPen) {
+          capEmbroideryPen.setAttribute('fill', '#E6DEC8');
+        }
+        heroColorLabel.textContent = theme.name;
+
+        swatchBtns.forEach((b) => {
+          const isSelected = b === btn;
+          b.classList.toggle('ring-2', isSelected);
+          b.classList.toggle('ring-espresso', isSelected);
+          b.classList.toggle('scale-110', isSelected);
+        });
+      });
+    });
+
+    // --- 3. Shopping Bag Drawer & localStorage Sync ('expensive_cart') ---
+    const CART_STORAGE_KEY = 'expensive_cart';
+    const bagDrawer = document.getElementById('bagDrawer');
+    const bagBackdrop = document.getElementById('bagBackdrop');
+    const closeBagBtn = document.getElementById('closeBagBtn');
+    const bagItemsList = document.getElementById('bagItemsList');
+    const bagSubtotal = document.getElementById('bagSubtotal');
+    const bagCountBadge = document.getElementById('bagCountBadge');
+    const addHeroCapBtn = document.getElementById('addHeroCapBtn');
+    const toast = document.getElementById('toast');
+    const toastMessage = document.getElementById('toastMessage');
+
+    let toastTimer = null;
+
+    function showToast(msg) {
+      if (!toast || !toastMessage) return;
+      toastMessage.textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-2', 'pointer-events-none');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'translate-y-2', 'pointer-events-none');
+      }, 2400);
+    }
+
+    function readCart() {
+      try {
+        const raw = localStorage.getItem(CART_STORAGE_KEY);
+        if (!raw) return [];
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (err) {
+        return [];
+      }
+    }
+
+    function saveCart(items) {
+      try {
+        localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(items));
+      } catch (err) {
+        // Ignore storage quota errors in restricted environments
+      }
+      renderBag();
+    }
+
+    function addCapToBag() {
+      const theme = colorways[activeColorKey] || colorways.moss;
+      const items = readCart();
+      const capName = 'exPENsive Signature Cap';
+      const colorwayName = theme.name;
+      const capSize = 'OS';
+      const unitPrice = 68;
+
+      const existingIdx = items.findIndex(
+        (entry) =>
+          entry.name === capName &&
+          (entry.colorway || '') === colorwayName &&
+          (entry.size || '') === capSize
+      );
+
+      if (existingIdx >= 0) {
+        items[existingIdx].qty = (Number(items[existingIdx].qty) || 1) + 1;
+      } else {
+        items.push({
+          id: `cap-${activeColorKey}`,
+          name: capName,
+          colorway: colorwayName,
+          size: capSize,
+          price: unitPrice,
+          qty: 1,
+        });
+      }
+
+      saveCart(items);
+      showToast(`Added ${colorwayName} Cap to bag`);
+    }
+
+    function updateQty(index, delta) {
+      const items = readCart();
+      if (!items[index]) return;
+      const nextQty = (Number(items[index].qty) || 1) + delta;
+      if (nextQty <= 0) {
+        items.splice(index, 1);
+      } else {
+        items[index].qty = nextQty;
+      }
+      saveCart(items);
+    }
+
+    function removeItem(index) {
+      const items = readCart();
+      if (!items[index]) return;
+      items.splice(index, 1);
+      saveCart(items);
+    }
+
+    function renderBag() {
+      const items = readCart();
+      const totalQty = items.reduce((sum, item) => sum + (Number(item.qty) || 1), 0);
+      const subtotal = items.reduce(
+        (sum, item) => sum + (Number(item.price) || 0) * (Number(item.qty) || 1),
+        0
+      );
+
+      if (bagCountBadge) {
+        bagCountBadge.textContent = String(totalQty);
+      }
+      if (bagSubtotal) {
+        bagSubtotal.textContent = `$${subtotal} USD`;
+      }
+
+      if (!bagItemsList) return;
+      bagItemsList.innerHTML = '';
+
+      if (items.length === 0) {
+        const emptyEl = document.createElement('p');
+        emptyEl.className = 'text-xs text-taupe italic text-center py-12';
+        emptyEl.textContent = 'Your bag is currently empty.';
+        bagItemsList.appendChild(emptyEl);
+        return;
+      }
+
+      items.forEach((item, idx) => {
+        const qty = Number(item.qty) || 1;
+        const price = Number(item.price) || 0;
+
+        const row = document.createElement('div');
+        row.className = 'glass-pill rounded-2xl p-4 flex items-center justify-between gap-3';
+
+        const info = document.createElement('div');
+        const title = document.createElement('p');
+        title.className = 'text-sm font-medium text-ink';
+        title.textContent = item.name || 'exPENsive Item';
+
+        const meta = document.createElement('p');
+        meta.className = 'text-xs text-taupe mt-0.5';
+        const parts = [];
+        if (item.colorway) parts.push(item.colorway);
+        if (item.size) parts.push(item.size);
+        parts.push(`$${price * qty} USD`);
+        meta.textContent = parts.join(' • ');
+
+        info.appendChild(title);
+        info.appendChild(meta);
+
+        const controls = document.createElement('div');
+        controls.className = 'flex items-center gap-2';
+
+        const decBtn = document.createElement('button');
+        decBtn.type = 'button';
+        decBtn.className = 'w-7 h-7 rounded-full glass-pill text-xs font-medium text-charcoal hover:text-espresso cursor-pointer';
+        decBtn.textContent = '−';
+        decBtn.setAttribute('aria-label', 'Decrease quantity');
+        decBtn.addEventListener('click', () => updateQty(idx, -1));
+
+        const qtySpan = document.createElement('span');
+        qtySpan.className = 'text-xs font-medium text-ink min-w-[1.25rem] text-center';
+        qtySpan.textContent = String(qty);
+
+        const incBtn = document.createElement('button');
+        incBtn.type = 'button';
+        incBtn.className = 'w-7 h-7 rounded-full glass-pill text-xs font-medium text-charcoal hover:text-espresso cursor-pointer';
+        incBtn.textContent = '+';
+        incBtn.setAttribute('aria-label', 'Increase quantity');
+        incBtn.addEventListener('click', () => updateQty(idx, 1));
+
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'ml-1 text-xs text-taupe hover:text-espresso cursor-pointer px-1';
+        delBtn.textContent = '×';
+        delBtn.setAttribute('aria-label', 'Remove item');
+        delBtn.addEventListener('click', () => removeItem(idx));
+
+        controls.appendChild(decBtn);
+        controls.appendChild(qtySpan);
+        controls.appendChild(incBtn);
+        controls.appendChild(delBtn);
+
+        row.appendChild(info);
+        row.appendChild(controls);
+        bagItemsList.appendChild(row);
+      });
+    }
+
+    function openBagDrawer() {
+      if (!bagDrawer || !bagBackdrop) return;
+      renderBag();
+      bagBackdrop.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        bagBackdrop.classList.remove('opacity-0');
+        bagBackdrop.classList.add('opacity-100');
+        bagDrawer.classList.remove('translate-x-[110%]');
+        bagDrawer.classList.add('translate-x-0');
+      });
+    }
+
+    function closeBagDrawer() {
+      if (!bagDrawer || !bagBackdrop) return;
+      bagBackdrop.classList.remove('opacity-100');
+      bagBackdrop.classList.add('opacity-0');
+      bagDrawer.classList.remove('translate-x-0');
+      bagDrawer.classList.add('translate-x-[110%]');
+      setTimeout(() => {
+        bagBackdrop.classList.add('hidden');
+      }, 300);
+    }
+
+    if (addHeroCapBtn) {
+      addHeroCapBtn.addEventListener('click', () => {
+        addCapToBag();
+      });
+    }
+
+    if (openBagBtn) openBagBtn.addEventListener('click', openBagDrawer);
+    if (closeBagBtn) closeBagBtn.addEventListener('click', closeBagDrawer);
+    if (bagBackdrop) bagBackdrop.addEventListener('click', closeBagDrawer);
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeBagDrawer();
+      }
+    });
+
+    window.addEventListener('storage', (e) => {
+      if (e.key === CART_STORAGE_KEY) {
+        renderBag();
+      }
+    });
+
+    // Initial render of saved bag state
+    renderBag();
+
+    // Verify whether your downloaded Ahsing font file loaded in the current environment
+    if (document.fonts && document.fonts.load) {
+      document.fonts.load("48px 'AhsingCustom'").then((loadedFaces) => {
+        if (!loadedFaces || loadedFaces.length === 0) {
+          console.warn(
+            "AhsingCustom font did not load. Make sure your downloaded Ahsing font file (e.g. Ahsing-Regular.otf) is in the same folder as index.html and served via a local web server (like VS Code Live Server)."
+          );
+        }
+      }).catch(() => {});
+    }
+
+    // Helpful toast feedback if a preview iframe blocks multi-file links
+    document.querySelectorAll('a[href="about.html"]').forEach((link) => {
+      link.addEventListener('click', () => {
+        if (window.top !== window.self && window.location.protocol !== 'file:') {
+          setTimeout(() => {
+            if (window.location.pathname.endsWith('index.html') || window.location.pathname === '/') {
+              showToast('Opening about.html requires serving both files from the same folder');
+            }
+          }, 250);
+        }
+      });
+    });
+  </script>
+</body>
+</html>

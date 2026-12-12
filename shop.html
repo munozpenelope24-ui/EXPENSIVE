@@ -1,0 +1,1497 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>exPENsive — Headwear | Shop</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Fonts: Lora (Editorial Italic), Montserrat (Bold Silhouette Titles), Plus Jakarta Sans (UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Montserrat:wght@700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <script>
+    // Configure custom brand color palette for Tailwind utilities
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            moss: '#595540',
+            sage: '#8A937E',
+            'sage-stone': '#C8C8BC',
+            'olive-band': '#6E7462',
+            taupe: '#8C7568',
+            offwhite: '#F2F2F0',
+            cream: '#F7F0E7',
+            espresso: '#4E321A',
+            charcoal: '#403B35',
+            ink: '#0F0F0E',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Local Ahsing display font with fallback chain */
+    @font-face {
+      font-family: 'AhsingCustom';
+      src:
+        url('Ahsing-Regular.otf') format('opentype'),
+        url('Ahsing-Regular.woff2') format('woff2'),
+        url('Ahsing-Regular.ttf') format('truetype'),
+        local('Ahsing Regular'),
+        local('Ahsing-Regular'),
+        local('Ahsing');
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    /* Brand Wordmark styling */
+    .ahsing-wordmark {
+      font-family: 'AhsingCustom', 'Plus Jakarta Sans', sans-serif;
+      font-weight: normal;
+      color: #0F0F0E;
+      line-height: 0.95;
+      letter-spacing: -0.02em;
+      user-select: none;
+      display: inline-flex;
+      align-items: baseline;
+      white-space: nowrap;
+    }
+
+    /* Accent PEN syllable in espresso tone */
+    .ahsing-wordmark .pen-accent {
+      font-weight: normal;
+      color: #4E321A;
+      font-size: 1.08em;
+      letter-spacing: 0.015em;
+    }
+
+    /* Bold uppercase title styling for headwear silhouettes */
+    .silhouette-title {
+      font-family: 'Montserrat', 'Plus Jakarta Sans', sans-serif;
+      font-weight: 900;
+      text-transform: uppercase;
+      color: #161513;
+      letter-spacing: -0.02em;
+      line-height: 1.02;
+    }
+
+    /* Editorial italic serif for modals & headings */
+    .font-head-editorial,
+    .drawer-title {
+      font-family: 'Lora', Georgia, serif;
+      font-style: italic;
+      font-weight: 400;
+      color: #0F0F0E;
+      letter-spacing: -0.02em;
+      word-spacing: 0.03em;
+    }
+
+    /* Base page styling */
+    body {
+      background-color: #C9CCB8;
+      color: #403B35;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Subtle dotted background grid */
+    .pin-dot-texture {
+      background-image: radial-gradient(rgba(64, 59, 53, 0.14) 1px, transparent 1px);
+      background-size: 28px 18px;
+    }
+
+    /* Glassy surfaces for cards, header, and drawers */
+    .glass-panel {
+      background: rgba(247, 240, 231, 0.62);
+      backdrop-filter: blur(22px) saturate(112%);
+      -webkit-backdrop-filter: blur(22px) saturate(112%);
+      border: 1px solid rgba(110, 116, 98, 0.30);
+      box-shadow:
+        0 20px 44px -18px rgba(64, 59, 53, 0.18),
+        inset 0 1px 0 0 rgba(242, 242, 240, 0.65);
+    }
+
+    .glass-pill {
+      background: rgba(247, 240, 231, 0.74);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(110, 116, 98, 0.28);
+      box-shadow: inset 0 1px 0 0 rgba(242, 242, 240, 0.65);
+    }
+
+    /* Floating headwear image with subtle contact shadow */
+    .floating-headwear-art {
+      max-width: 100%;
+      max-height: 170px;
+      width: auto;
+      height: auto;
+      filter: drop-shadow(0 14px 16px rgba(64, 59, 53, 0.22));
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+    }
+
+    @media (min-width: 640px) {
+      .floating-headwear-art {
+        max-height: 190px;
+      }
+    }
+
+    .silhouette-card:hover .floating-headwear-art {
+      transform: translateY(-3px) scale(1.03);
+      filter: drop-shadow(0 18px 20px rgba(64, 59, 53, 0.26));
+    }
+
+    /* Ambient floating orbs */
+    @keyframes floatSlow {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(16px, -18px, 0) scale(1.03); }
+    }
+
+    @keyframes floatReverse {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(-18px, 16px, 0) scale(0.98); }
+    }
+
+    .ambient-orb-1 {
+      animation: floatSlow 18s ease-in-out infinite;
+    }
+
+    .ambient-orb-2 {
+      animation: floatReverse 22s ease-in-out infinite;
+    }
+
+    @keyframes shopPageEnter {
+      0% {
+        opacity: 0;
+        transform: translateY(18px) scale(0.988);
+        filter: blur(5px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+      }
+    }
+
+    .shop-enter {
+      animation: shopPageEnter 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-espresso selection:text-offwhite relative min-h-dvh flex flex-col justify-between overflow-x-hidden">
+
+  <!-- Ambient Backdrop -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden -z-10">
+    <div class="absolute inset-0"
+         style="background: linear-gradient(180deg, #6E7462 0%, #6E7462 11%, #999E8D 20%, #C8C8BC 31%, #C8C8BC 69%, #999E8D 80%, #6E7462 89%, #6E7462 100%);"></div>
+    <div class="absolute inset-0 pin-dot-texture opacity-70"></div>
+    <div class="ambient-orb-1 absolute -top-24 -left-24 w-[28rem] h-[28rem] sm:w-[40rem] sm:h-[40rem] rounded-full opacity-30 blur-3xl"
+         style="background: radial-gradient(circle, #595540 0%, rgba(89,85,64,0) 72%);"></div>
+    <div class="ambient-orb-2 absolute top-1/3 -right-24 w-[28rem] h-[28rem] sm:w-[38rem] sm:h-[38rem] rounded-full opacity-40 blur-3xl"
+         style="background: radial-gradient(circle, #8A937E 0%, rgba(138,147,126,0) 72%);"></div>
+    <div class="ambient-orb-1 absolute -bottom-32 left-1/4 w-[32rem] h-[32rem] rounded-full opacity-25 blur-3xl"
+         style="background: radial-gradient(circle, #6E7462 0%, rgba(110,116,98,0) 70%);"></div>
+  </div>
+
+  <!-- Minimal Top Header Bar -->
+  <header class="pt-3 sm:pt-5 px-4 sm:px-8 z-30 shrink-0">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
+      <a href="index.html" title="Return to exPENsive"
+         class="flex items-center justify-center hover:opacity-95 transition-opacity cursor-pointer shrink-0">
+        <img
+          src="cap.png"
+          alt="exPENsive Cap"
+          class="w-12 h-12 sm:w-16 sm:h-16 rounded-2xl object-cover shrink-0 shadow-sm"
+          onerror="this.src='https://placehold.co/128x128/C8C8BC/403B35?text=CAP'"
+        />
+      </a>
+
+      <div class="flex items-center gap-2 sm:gap-2.5">
+        <span class="glass-pill px-3 sm:px-3.5 py-1.5 rounded-full text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-moss font-medium">
+          Shop Page
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Shop Content -->
+  <main class="flex-1 px-4 sm:px-8 pt-3 sm:pt-5 pb-28 sm:pb-32">
+    <div class="shop-enter mx-auto w-full space-y-7 sm:space-y-9">
+
+      <!-- Header Block (Wider than the headwear cards below for staggered overlap) -->
+      <section aria-label="Headwear Archive Header"
+               class="max-w-4xl mx-auto glass-panel rounded-[2rem] sm:rounded-[2.5rem] px-6 sm:px-10 pt-6 sm:pt-8 pb-10 sm:pb-12 relative z-10 overflow-hidden">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <span class="glass-pill px-4 py-1.5 rounded-full text-[11px] uppercase tracking-[0.22em] text-moss font-medium inline-flex items-center gap-2 self-start">
+            <span class="w-1.5 h-1.5 rounded-full bg-espresso"></span>
+            Headwear Archive
+          </span>
+
+          <div class="w-full sm:w-72 md:w-80 relative">
+            <label for="shopSearchInput" class="sr-only">Search headwear silhouette or colorway</label>
+            <span class="pointer-events-none absolute inset-y-0 left-3.5 flex items-center text-charcoal/55" aria-hidden="true">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="7"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </span>
+            <input
+              id="shopSearchInput"
+              type="search"
+              placeholder="Search silhouette or colorway..."
+              class="w-full glass-pill rounded-full pl-9 pr-4 py-2 text-xs sm:text-sm text-ink placeholder:text-charcoal/50 focus:outline-none focus:ring-2 focus:ring-espresso/40 transition-all"
+            />
+          </div>
+        </div>
+
+        <div class="mt-5 sm:mt-6 text-center max-w-2xl mx-auto">
+          <h1 class="ahsing-wordmark text-5xl sm:text-6xl md:text-7xl leading-none justify-center" aria-label="exPENsive">
+            <span>ex</span><span class="pen-accent">PEN</span><span>sive</span>
+          </h1>
+          <p class="mt-3 text-xs sm:text-sm text-charcoal/80 leading-relaxed">
+            Curated everyday silhouettes finished with compact, raised thread embroidery and muted vintage colorways. Click any piece or open options to browse all colorways and pricing.
+          </p>
+        </div>
+      </section>
+
+      <!-- Headwear Silhouettes Showcase (Slightly narrower & overlapping the header bottom edge) -->
+      <section aria-label="Headwear Silhouettes" class="max-w-[46rem] mx-auto -mt-5 sm:-mt-7 relative z-20">
+        <div id="silhouetteCatalog" class="space-y-4 sm:space-y-5"></div>
+
+        <div id="emptySearchState" class="hidden glass-panel rounded-[2rem] p-10 text-center">
+          <p class="font-head-editorial text-2xl text-ink mb-2">No matching headwear found</p>
+          <p class="text-xs sm:text-sm text-taupe mb-5">Try another silhouette name or colorway shade.</p>
+          <button type="button" id="resetSearchBtn"
+                  class="bg-espresso hover:bg-moss text-offwhite text-xs uppercase tracking-[0.18em] font-medium px-5 py-2.5 rounded-full transition-colors cursor-pointer">
+            Reset Search
+          </button>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Silhouette Options Modal -->
+  <div id="optionsModalBackdrop" class="fixed inset-0 bg-charcoal/45 backdrop-blur-md z-50 hidden opacity-0 transition-opacity duration-300 flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+    <div id="optionsModalCard" role="dialog" aria-modal="true" aria-labelledby="optionsModalTitle"
+         class="bg-[#F3E9DC]/95 backdrop-blur-xl border border-olive-band/25 shadow-2xl rounded-[2.5rem] sm:rounded-[3.25rem] w-full max-w-5xl max-h-[88dvh] flex flex-col p-6 sm:p-10 relative scale-95 transition-transform duration-300 my-auto">
+
+      <!-- Modal Header: Centered Silhouette Title + Close Button -->
+      <div class="relative flex items-center justify-center pb-5 sm:pb-7 shrink-0">
+        <h2 id="optionsModalTitle" class="silhouette-title text-3xl sm:text-5xl text-ink tracking-tight text-center">
+          DAD CAP
+        </h2>
+        <button type="button" id="closeOptionsModalBtn"
+                class="absolute right-0 top-1/2 -translate-y-1/2 glass-pill hover:bg-espresso hover:text-offwhite w-10 h-10 rounded-full flex items-center justify-center text-charcoal text-lg transition-colors cursor-pointer"
+                aria-label="Close options modal">
+          &times;
+        </button>
+      </div>
+
+      <!-- Scrollable 3-Column Grid of All 10 Colorway Cards -->
+      <div id="modalColorwayGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-7 overflow-y-auto pr-1 pb-2"></div>
+    </div>
+  </div>
+
+  <!-- Log In Email & Address Checkout Modal (One-Time Gmail Sign-In) -->
+  <div id="loginCheckoutBackdrop" class="fixed inset-0 bg-charcoal/50 backdrop-blur-md z-[60] hidden opacity-0 transition-opacity duration-300 flex items-center justify-center p-4 overflow-y-auto">
+    <div id="loginCheckoutCard" role="dialog" aria-modal="true" aria-labelledby="loginCheckoutTitle"
+         class="bg-[#EAE2D3] border border-olive-band/25 shadow-2xl rounded-[2.5rem] sm:rounded-[3rem] w-full max-w-md p-6 sm:p-9 relative scale-95 transition-transform duration-300 my-auto">
+
+      <button type="button" id="closeLoginCheckoutBtn"
+              class="absolute right-5 top-5 glass-pill hover:bg-espresso hover:text-offwhite w-9 h-9 rounded-full flex items-center justify-center text-charcoal text-lg transition-colors cursor-pointer"
+              aria-label="Close login modal">
+        &times;
+      </button>
+
+      <div class="text-center mb-6 pt-1">
+        <h2 id="loginCheckoutTitle" class="silhouette-title text-2xl sm:text-[2rem] text-ink tracking-tight">
+          LOG IN EMAIL
+        </h2>
+        <p id="pendingOrderSummary" class="text-[11px] uppercase tracking-[0.16em] text-moss font-medium mt-1.5">
+          Sign in with Gmail to proceed with your order
+        </p>
+      </div>
+
+      <form id="loginCheckoutForm" class="space-y-4">
+        <div class="bg-[#BCC2B4] rounded-full px-5 py-3.5 flex items-center gap-2.5 focus-within:ring-2 focus-within:ring-espresso/40 transition-all">
+          <label for="checkoutEmailInput" class="text-sm text-ink font-medium shrink-0 select-none">Gmail:</label>
+          <input
+            id="checkoutEmailInput"
+            type="email"
+            required
+            placeholder="you@gmail.com"
+            class="w-full bg-transparent text-sm text-ink placeholder:text-charcoal/45 focus:outline-none"
+          />
+        </div>
+
+        <p id="gmailErrorMsg" class="hidden text-xs text-espresso font-medium px-3 -mt-2">
+          Please enter a valid @gmail.com address to continue.
+        </p>
+
+        <div class="bg-[#BCC2B4] rounded-full px-5 py-3.5 flex items-center gap-2.5 focus-within:ring-2 focus-within:ring-espresso/40 transition-all">
+          <label for="checkoutPasswordInput" class="text-sm text-ink font-medium shrink-0 select-none">Password:</label>
+          <input
+            id="checkoutPasswordInput"
+            type="password"
+            required
+            placeholder="••••••••"
+            class="w-full bg-transparent text-sm text-ink placeholder:text-charcoal/45 focus:outline-none"
+          />
+        </div>
+
+        <div class="bg-[#BCC2B4] rounded-[1.75rem] px-5 py-3.5 flex flex-col gap-1.5 focus-within:ring-2 focus-within:ring-espresso/40 transition-all">
+          <label for="checkoutAddressInput" class="text-sm text-ink font-medium select-none">Address:</label>
+          <textarea
+            id="checkoutAddressInput"
+            rows="3"
+            required
+            placeholder="Street, Barangay, City, Province..."
+            class="w-full bg-transparent text-sm text-ink placeholder:text-charcoal/45 focus:outline-none resize-none leading-relaxed"
+          ></textarea>
+        </div>
+
+        <div class="pt-2">
+          <button type="submit"
+                  class="w-full bg-espresso hover:bg-moss text-offwhite text-xs uppercase tracking-[0.18em] font-medium py-4 rounded-full transition-colors cursor-pointer shadow-sm">
+            Proceed with Order
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Bottom Navigation Bar -->
+  <footer class="fixed bottom-3 sm:bottom-5 inset-x-0 z-40 px-3 sm:px-8 pointer-events-none">
+    <nav aria-label="Primary Bottom Navigation"
+         class="pointer-events-auto w-fit max-w-full mx-auto glass-panel rounded-full px-3 sm:px-5 py-2 flex items-center justify-center gap-1.5 sm:gap-2.5 transition-all duration-300 whitespace-nowrap">
+      <a href="index.html"
+         class="px-3 sm:px-4 py-1.5 rounded-full text-[11px] sm:text-xs uppercase tracking-[0.16em] text-charcoal/85 hover:text-espresso font-medium transition-all duration-300 shrink-0">
+        Home
+      </a>
+      <a href="about.html"
+         class="px-3 sm:px-4 py-1.5 rounded-full text-[11px] sm:text-xs uppercase tracking-[0.16em] text-charcoal/85 hover:text-espresso font-medium transition-all duration-300 shrink-0">
+        About
+      </a>
+      <a href="shop.html" aria-current="page"
+         class="px-3 sm:px-4 py-1.5 rounded-full text-[11px] sm:text-xs uppercase tracking-[0.16em] font-medium transition-all duration-300 bg-espresso text-offwhite shrink-0">
+        Shop
+      </a>
+      <button type="button" id="openBagBtn"
+              class="glass-pill hover:bg-espresso hover:text-offwhite text-charcoal text-[11px] sm:text-xs uppercase tracking-[0.14em] font-medium px-3.5 sm:px-4 py-1.5 rounded-full transition-all duration-300 inline-flex items-center gap-1.5 cursor-pointer shrink-0">
+        <span>Bag</span>
+        <span class="opacity-80 font-semibold">(<span id="bagCountBadge">0</span>)</span>
+      </button>
+      <button type="button" id="openOrdersBtn"
+              class="glass-pill hover:bg-espresso hover:text-offwhite text-charcoal text-[11px] sm:text-xs uppercase tracking-[0.14em] font-medium px-3.5 sm:px-4 py-1.5 rounded-full transition-all duration-300 inline-flex items-center gap-1.5 cursor-pointer shrink-0">
+        <span>Orders</span>
+        <span class="opacity-80 font-semibold">(<span id="ordersCountBadge">0</span>)</span>
+      </button>
+    </nav>
+  </footer>
+
+  <!-- Slide-Over Bag Drawer -->
+  <div id="bagBackdrop" class="fixed inset-0 bg-charcoal/30 backdrop-blur-xs z-50 hidden opacity-0 transition-opacity duration-300"></div>
+  <aside id="bagDrawer" aria-label="Shopping Bag" class="fixed top-3 right-3 bottom-3 w-[calc(100%-1.5rem)] max-w-md glass-panel bg-cream/95 rounded-[2rem] z-50 translate-x-[110%] transition-transform duration-300 ease-out flex flex-col justify-between p-6 sm:p-8">
+    <div>
+      <div class="flex items-center justify-between pb-5 border-b border-taupe/20">
+        <div class="flex items-center gap-3">
+          <span class="ahsing-wordmark text-xl sm:text-2xl" aria-label="exPENsive">
+            <span>ex</span><span class="pen-accent">PEN</span><span>sive</span>
+          </span>
+          <h2 class="drawer-title font-head-editorial text-2xl text-ink leading-none">
+            Bag
+          </h2>
+        </div>
+        <button id="closeBagBtn" class="glass-pill w-9 h-9 rounded-full flex items-center justify-center text-charcoal hover:text-espresso cursor-pointer" aria-label="Close bag">
+          &times;
+        </button>
+      </div>
+
+      <div id="bagItemsList" class="py-6 space-y-4 max-h-[55vh] overflow-y-auto">
+        <p class="text-xs text-taupe italic text-center py-12">Your bag is currently empty.</p>
+      </div>
+    </div>
+
+    <div class="pt-5 border-t border-taupe/20 space-y-4">
+      <div id="bagCustomerAccountBox" class="hidden glass-pill rounded-2xl px-4 py-3 flex items-center justify-between gap-2 text-xs">
+        <div class="min-w-0">
+          <p id="bagCustomerEmail" class="font-medium text-ink truncate"></p>
+          <p id="bagCustomerAddress" class="text-[11px] text-taupe truncate mt-0.5"></p>
+        </div>
+        <button type="button" id="signOutCustomerBtn"
+                class="text-[10px] uppercase tracking-[0.14em] text-espresso hover:underline font-medium shrink-0 cursor-pointer">
+          Switch Gmail
+        </button>
+      </div>
+      <div class="flex items-center justify-between text-sm">
+        <span class="text-charcoal/75 uppercase tracking-[0.16em] text-xs">Total Items</span>
+        <span id="bagTotalItems" class="font-medium text-espresso text-base">0 pcs</span>
+      </div>
+      <div class="flex items-center justify-between text-sm">
+        <span class="text-charcoal/75 uppercase tracking-[0.16em] text-xs">Subtotal</span>
+        <span id="bagSubtotalPrice" class="font-semibold text-espresso text-base">₱0</span>
+      </div>
+      <button type="button" id="placeOrderBtn"
+              class="w-full bg-espresso hover:bg-moss text-offwhite text-xs uppercase tracking-[0.18em] font-medium py-4 rounded-full transition-colors cursor-pointer">
+        Place Order &amp; Track Status
+      </button>
+      <button type="button" id="clearBagBtn"
+              class="w-full glass-pill hover:border-espresso text-charcoal text-xs uppercase tracking-[0.18em] font-medium py-3 rounded-full transition-colors cursor-pointer">
+        Clear Bag
+      </button>
+    </div>
+  </aside>
+
+  <!-- Customer Order Status Monitoring Modal -->
+  <div id="ordersModalBackdrop" class="fixed inset-0 bg-charcoal/45 backdrop-blur-md z-[65] hidden opacity-0 transition-opacity duration-300 flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+    <div id="ordersModalCard" role="dialog" aria-modal="true" aria-labelledby="ordersModalTitle"
+         class="bg-[#F3E9DC]/95 backdrop-blur-xl border border-olive-band/25 shadow-2xl rounded-[2.25rem] sm:rounded-[3rem] w-full max-w-3xl max-h-[88dvh] flex flex-col p-6 sm:p-8 relative scale-95 transition-transform duration-300 my-auto">
+      <div class="flex items-center justify-between pb-4 border-b border-taupe/20 shrink-0">
+        <div>
+          <span class="text-[10px] uppercase tracking-[0.2em] text-moss font-medium block">My Ordered Products</span>
+          <h2 id="ordersModalTitle" class="silhouette-title text-2xl sm:text-3xl text-ink mt-0.5">
+            ORDER STATUS
+          </h2>
+        </div>
+        <button type="button" id="closeOrdersModalBtn"
+                class="glass-pill hover:bg-espresso hover:text-offwhite w-10 h-10 rounded-full flex items-center justify-center text-charcoal text-lg transition-colors cursor-pointer"
+                aria-label="Close order status tracker">
+          &times;
+        </button>
+      </div>
+
+      <div id="ordersListContainer" class="py-5 space-y-4 overflow-y-auto pr-1">
+        <p class="text-xs text-taupe italic text-center py-10">No placed orders yet. Add items to your bag and place an order to monitor your product status.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 glass-pill bg-cream/95 px-5 py-3 rounded-full text-xs text-charcoal shadow-lg opacity-0 pointer-events-none transition-all duration-300 translate-y-2 flex items-center gap-2.5">
+    <span class="w-2 h-2 rounded-full bg-espresso"></span>
+    <span id="toastMessage">Updated bag</span>
+  </div>
+
+  <script>
+    // 10 curated vintage colorways shared across each headwear silhouette
+    const TEN_COLORWAYS = [
+      { name: 'Washed Sage', hex: '#889E8B', file: 'washed-sage.png' },
+      { name: 'Oatmeal Sand', hex: '#CFC0A5', file: 'oatmeal-sand.png' },
+      { name: 'Terracotta Clay', hex: '#B87A63', file: 'terracotta-clay.png' },
+      { name: 'Slate Mist', hex: '#7D92A6', file: 'slate-mist.png' },
+      { name: 'Dusty Rose', hex: '#C2969A', file: 'dusty-rose.png' },
+      { name: 'Charcoal Ash', hex: '#4F4D4A', file: 'charcoal-ash.png' },
+      { name: 'Espresso Bark', hex: '#5C4332', file: 'espresso-bark.png' },
+      { name: 'Burgundy Wine', hex: '#783F4A', file: 'burgundy-wine.png' },
+      { name: 'Olive Moss', hex: '#63664C', file: 'olive-moss.png' },
+      { name: 'Deep Navy', hex: '#3F4C61', file: 'deep-navy.png' },
+    ];
+
+    // Helper to build the exact 10 filename stems for each headwear folder
+    function buildStems(prefix, removeBgSuffix, sixthOverrideStem) {
+      return Array.from({ length: 10 }, (_, i) => {
+        const num = i + 1;
+        if (i === 5 && sixthOverrideStem) return sixthOverrideStem;
+        return removeBgSuffix ? `${prefix}${num}-removebg-preview` : `${prefix}${num}`;
+      });
+    }
+
+    // Generates a random peso price between ₱400 and ₱600 (rounded to nearest ₱10)
+    function randomPesoPrice() {
+      const steps = Math.floor((600 - 400) / 10) + 1;
+      return 400 + Math.floor(Math.random() * steps) * 10;
+    }
+
+    // Builds 10 colorways with randomized ₱400–₱600 prices per silhouette
+    function createPricedColorways() {
+      return TEN_COLORWAYS.map((c) => ({
+        ...c,
+        price: randomPesoPrice(),
+      }));
+    }
+
+    // Headwear silhouettes mapped directly to the subfolders and exact filenames in D:\WebProj
+    const SILHOUETTES = [
+      {
+        id: 'dadcap',
+        folder: 'dadcap',
+        name: 'DAD CAP',
+        sizes: ['OS'],
+        description: 'Unstructured 6-panel brushed cotton crown with a pre-curved brim, antique strap closure, and raised exPENsive embroidery.',
+        colors: createPricedColorways(),
+        fileStems: buildStems('dc', true),
+      },
+      {
+        id: 'buckethat',
+        folder: 'buckethat',
+        name: 'BUCKET HAT',
+        sizes: ['S/M', 'L/XL'],
+        description: 'Relaxed downward-sloping brim cut from washed twill with stitched brim reinforcement and compact front mark.',
+        colors: createPricedColorways(),
+        fileStems: buildStems('bh', false),
+      },
+      {
+        id: 'boonie',
+        folder: 'boonie',
+        name: 'BOONIE HAT',
+        sizes: ['S/M', 'L/XL'],
+        description: 'Wide utility brim with crown ventilation eyelets, adjustable chin cord, and muted outdoor colorway blocking.',
+        colors: createPricedColorways(),
+        fileStems: buildStems('bo', true),
+      },
+      {
+        id: 'trucker',
+        folder: 'trucker',
+        name: 'TRUCKER CAP',
+        sizes: ['OS'],
+        description: 'Structured foam/twill front panel paired with breathable rear mesh and snapback adjustment.',
+        colors: createPricedColorways(),
+        fileStems: buildStems('t', true, 't6-removebg-preview (1)'),
+      },
+      {
+        id: 'beanie',
+        folder: 'beanie',
+        name: 'BEANIE',
+        sizes: ['OS'],
+        description: 'Mid-weight ribbed knit cuff beanie with a clean turn-up hem and tonal exPENsive thread detail.',
+        colors: createPricedColorways(),
+        fileStems: buildStems('bo', true),
+      },
+      {
+        id: 'twotone',
+        folder: 'twotone',
+        name: 'TWO TONE',
+        sizes: ['OS'],
+        description: 'Contrasting crown and brim color-blocking finished with clean seam taping and subtle raised embroidery.',
+        colors: createPricedColorways(),
+        fileStems: buildStems('tt', true),
+      },
+      {
+        id: 'porkpie',
+        folder: 'porkpie',
+        name: 'PORK PIE HAT',
+        sizes: ['S/M', 'L/XL'],
+        description: 'Flat-topped telescoped crown with an upturned snapped brim for a sharp, vintage-inspired profile.',
+        colors: createPricedColorways(),
+        fileStems: buildStems('pp', false),
+      },
+      {
+        id: 'tennis',
+        folder: 'tennis',
+        name: 'TENNIS HAT',
+        sizes: ['OS'],
+        description: 'Court-ready open-crown visor silhouette with curved sun shade and soft sweatband.',
+        colors: createPricedColorways(),
+        fileStems: buildStems('ten', false),
+      },
+      {
+        id: 'beret',
+        folder: 'beret',
+        name: 'BERET',
+        sizes: ['S/M', 'L/XL'],
+        description: 'Soft draped crown that tilts effortlessly to either side with an interior grosgrain fit band.',
+        colors: createPricedColorways(),
+        fileStems: buildStems('br', true),
+      },
+    ];
+
+    const CART_STORAGE_KEY = 'expensive_cart';
+    const CUSTOMER_STORAGE_KEY = 'expensive_customer_session';
+    const ORDERS_STORAGE_KEY = 'expensive_orders';
+
+    const ORDER_STAGES = [
+      { key: 'placed', label: 'Order Placed', detail: 'Order confirmed & queued for preparation' },
+      { key: 'packed', label: 'Packed', detail: 'Headwear inspected, folded & sealed in mailer' },
+      { key: 'shipped', label: 'Shipped', detail: 'Handed over to courier & in transit' },
+      { key: 'delivered', label: 'Delivered', detail: 'Package received at customer address' },
+    ];
+
+    const selectedColorIndexById = {};
+    SILHOUETTES.forEach((s) => {
+      selectedColorIndexById[s.id] = 0;
+    });
+
+    const catalogEl = document.getElementById('silhouetteCatalog');
+    const emptySearchState = document.getElementById('emptySearchState');
+    const searchInput = document.getElementById('shopSearchInput');
+    const resetSearchBtn = document.getElementById('resetSearchBtn');
+
+    // Builds an image element pointing to the exact file stem for the chosen colorway inside each subfolder
+    function createHeadwearMediaMarkup(silhouette, colorObj, colorIdx = 0) {
+      const folderPath = silhouette.folder || silhouette.id;
+      const stems = Array.isArray(silhouette.fileStems) ? silhouette.fileStems : [];
+      const primaryStem = stems[colorIdx] || stems[0] || silhouette.id;
+      const spaceStem = primaryStem.replace(/-/g, ' ');
+      const exts = ['png', 'jpg', 'jpeg', 'webp'];
+
+      const candidateSet = new Set();
+      exts.forEach((ext) => candidateSet.add(`${folderPath}/${primaryStem}.${ext}`));
+      if (spaceStem !== primaryStem) {
+        exts.forEach((ext) => candidateSet.add(`${folderPath}/${spaceStem}.${ext}`));
+      }
+      stems.forEach((stem) => {
+        exts.forEach((ext) => candidateSet.add(`${folderPath}/${stem}.${ext}`));
+      });
+
+      const candidates = Array.from(candidateSet);
+      const placeholderUrl = `https://placehold.co/320x220/F7F0E7/403B35?text=${encodeURIComponent(silhouette.name)}`;
+
+      return `
+        <img
+          src="${candidates[0]}"
+          alt="${silhouette.name} — ${colorObj.name}"
+          class="floating-headwear-art object-contain select-none"
+          data-candidates="${candidates.slice(1).join('|')}"
+          data-placeholder="${placeholderUrl}"
+          onerror="
+            const queue = (this.dataset.candidates || '').split('|').filter(Boolean);
+            if (queue.length > 0) {
+              const nextSrc = queue.shift();
+              this.dataset.candidates = queue.join('|');
+              this.src = nextSrc;
+              return;
+            }
+            if (this.dataset.placeholder && this.src !== this.dataset.placeholder) {
+              this.src = this.dataset.placeholder;
+            }
+          "
+        />
+      `;
+    }
+
+    // Builds the info column with bold silhouette title, exPENsive wordmark, pills, and SHOW OPTIONS button
+    function buildInfoColumn(silhouette) {
+      const infoCol = document.createElement('div');
+      infoCol.className = 'flex flex-col items-center justify-center text-center px-1 sm:px-2 space-y-2.5 sm:space-y-3';
+
+      const title = document.createElement('h2');
+      title.className = 'silhouette-title text-2xl sm:text-[1.75rem] tracking-tight text-moss';
+      title.textContent = silhouette.name;
+
+      const wordmark = document.createElement('div');
+      wordmark.className = 'ahsing-wordmark text-xl sm:text-2xl justify-center';
+      wordmark.setAttribute('aria-label', 'exPENsive');
+      wordmark.innerHTML = '<span>ex</span><span class="pen-accent">PEN</span><span>sive</span>';
+
+      const metaRow = document.createElement('div');
+      metaRow.className = 'flex flex-wrap items-center justify-center gap-2 pt-0.5';
+      metaRow.innerHTML = `
+        <span class="px-3.5 py-1.5 rounded-full bg-sage/30 border border-olive-band/25 text-[10px] sm:text-[11px] uppercase tracking-[0.14em] text-charcoal font-medium whitespace-nowrap">
+          ${silhouette.colors.length} Colorways
+        </span>
+        <span class="px-3.5 py-1.5 rounded-full bg-sage/30 border border-olive-band/25 text-[10px] sm:text-[11px] uppercase tracking-[0.14em] text-charcoal font-medium whitespace-nowrap">
+          Men/Women
+        </span>
+      `;
+
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'bg-olive-band hover:bg-espresso text-offwhite text-[10px] sm:text-[11px] uppercase tracking-[0.18em] font-medium px-6 py-2.5 rounded-full shadow-xs transition-all duration-300 cursor-pointer';
+      btn.textContent = 'Show Options';
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        openOptionsModal(silhouette.id);
+      });
+
+      infoCol.appendChild(title);
+      infoCol.appendChild(wordmark);
+      infoCol.appendChild(metaRow);
+      infoCol.appendChild(btn);
+
+      return infoCol;
+    }
+
+    // Renders compact two-column alternating rows of headwear silhouettes
+    function renderSilhouettes() {
+      const query = (searchInput ? searchInput.value : '').trim().toLowerCase();
+
+      const filtered = SILHOUETTES.filter((s) => {
+        if (!query) return true;
+        const matchesName = s.name.toLowerCase().includes(query) || s.id.toLowerCase().includes(query);
+        const matchesColor = s.colors.some((c) => c.name.toLowerCase().includes(query));
+        return matchesName || matchesColor;
+      });
+
+      catalogEl.innerHTML = '';
+
+      if (filtered.length === 0) {
+        emptySearchState.classList.remove('hidden');
+        return;
+      }
+
+      emptySearchState.classList.add('hidden');
+
+      filtered.forEach((silhouette, rowIndex) => {
+        const activeIdx = selectedColorIndexById[silhouette.id] || 0;
+        const activeColor = silhouette.colors[activeIdx] || silhouette.colors[0];
+        const isReversedRow = rowIndex % 2 === 1;
+
+        const card = document.createElement('article');
+        card.className = 'silhouette-card glass-panel rounded-[2rem] sm:rounded-[2.4rem] px-6 sm:px-9 py-5 sm:py-6 grid grid-cols-1 md:grid-cols-2 items-center gap-5 md:gap-6 cursor-pointer';
+        card.addEventListener('click', () => openOptionsModal(silhouette.id));
+
+        const infoSlot = buildInfoColumn(silhouette);
+
+        const imageSlot = document.createElement('div');
+        imageSlot.className = 'flex items-center justify-center min-h-[145px] sm:min-h-[165px]';
+        imageSlot.innerHTML = createHeadwearMediaMarkup(silhouette, activeColor, activeIdx);
+
+        if (isReversedRow) {
+          card.appendChild(imageSlot);
+          card.appendChild(infoSlot);
+        } else {
+          card.appendChild(infoSlot);
+          card.appendChild(imageSlot);
+        }
+
+        catalogEl.appendChild(card);
+      });
+    }
+
+    // Options Modal Logic
+    const optionsModalBackdrop = document.getElementById('optionsModalBackdrop');
+    const optionsModalCard = document.getElementById('optionsModalCard');
+    const optionsModalTitle = document.getElementById('optionsModalTitle');
+    const modalColorwayGrid = document.getElementById('modalColorwayGrid');
+    const closeOptionsModalBtn = document.getElementById('closeOptionsModalBtn');
+
+    let activeModalSilhouette = null;
+
+    function renderOptionsModalContent() {
+      if (!activeModalSilhouette || !modalColorwayGrid) return;
+
+      optionsModalTitle.textContent = activeModalSilhouette.name;
+      modalColorwayGrid.innerHTML = '';
+
+      const defaultSize = (activeModalSilhouette.sizes && activeModalSilhouette.sizes[0]) || 'OS';
+
+      activeModalSilhouette.colors.forEach((colorObj, idx) => {
+        const variantCard = document.createElement('div');
+        variantCard.className = 'bg-[#B9C6B2] rounded-[1.75rem] p-4 sm:p-5 flex flex-col items-center text-center shadow-sm border border-olive-band/15 transition-transform duration-300 hover:-translate-y-1';
+
+        const imgBox = document.createElement('div');
+        imgBox.className = 'w-full h-32 sm:h-36 flex items-center justify-center pt-1 pb-2';
+        imgBox.innerHTML = createHeadwearMediaMarkup(activeModalSilhouette, colorObj, idx);
+
+        const bar = document.createElement('div');
+        bar.className = 'w-full h-1 bg-offwhite/90 rounded-full shadow-xs my-2.5';
+
+        const colorPriceRow = document.createElement('div');
+        colorPriceRow.className = 'w-full flex items-center justify-center gap-2 mt-0.5 flex-wrap';
+
+        const colorLabel = document.createElement('h3');
+        colorLabel.className = 'text-xs sm:text-sm font-bold text-[#F5EFE6] tracking-wide';
+        colorLabel.textContent = colorObj.name;
+
+        const priceTag = document.createElement('span');
+        priceTag.className = 'px-2.5 py-0.5 rounded-full bg-espresso/90 text-offwhite text-[11px] sm:text-xs font-bold tracking-wide shadow-2xs';
+        priceTag.textContent = `₱${colorObj.price}`;
+
+        colorPriceRow.appendChild(colorLabel);
+        colorPriceRow.appendChild(priceTag);
+
+        const availRow = document.createElement('div');
+        availRow.className = 'flex items-center justify-center gap-2 mt-2 mb-3.5 text-[11px] text-ink font-medium';
+        availRow.innerHTML = `
+          <span>Availability:</span>
+          <span class="px-3 py-0.5 rounded-full bg-[#D8E2D4] text-charcoal/85 text-[10px] font-semibold tracking-wide">
+            In Stock
+          </span>
+        `;
+
+        const addBtn = document.createElement('button');
+        addBtn.type = 'button';
+        addBtn.className = 'w-full bg-[#D8E2D4] hover:bg-espresso text-charcoal/80 hover:text-offwhite text-[11px] sm:text-xs font-bold uppercase tracking-[0.14em] py-2.5 px-4 rounded-full transition-colors duration-200 cursor-pointer mt-auto';
+        addBtn.textContent = 'Add to Cart';
+        addBtn.addEventListener('click', () => {
+          selectedColorIndexById[activeModalSilhouette.id] = idx;
+          renderSilhouettes();
+
+          if (isCustomerLoggedIn()) {
+            addToBag(activeModalSilhouette, colorObj, defaultSize);
+          } else {
+            openLoginCheckoutModal(activeModalSilhouette, colorObj, defaultSize);
+          }
+        });
+
+        variantCard.appendChild(imgBox);
+        variantCard.appendChild(bar);
+        variantCard.appendChild(colorPriceRow);
+        variantCard.appendChild(availRow);
+        variantCard.appendChild(addBtn);
+
+        modalColorwayGrid.appendChild(variantCard);
+      });
+    }
+
+    function openOptionsModal(silhouetteId) {
+      const found = SILHOUETTES.find((item) => item.id === silhouetteId);
+      if (!found || !optionsModalBackdrop || !optionsModalCard) return;
+
+      activeModalSilhouette = found;
+      renderOptionsModalContent();
+
+      optionsModalBackdrop.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        optionsModalBackdrop.classList.remove('opacity-0');
+        optionsModalBackdrop.classList.add('opacity-100');
+        optionsModalCard.classList.remove('scale-95');
+        optionsModalCard.classList.add('scale-100');
+      });
+    }
+
+    function closeOptionsModal() {
+      if (!optionsModalBackdrop || !optionsModalCard) return;
+      optionsModalBackdrop.classList.remove('opacity-100');
+      optionsModalBackdrop.classList.add('opacity-0');
+      optionsModalCard.classList.remove('scale-100');
+      optionsModalCard.classList.add('scale-95');
+      setTimeout(() => {
+        optionsModalBackdrop.classList.add('hidden');
+      }, 250);
+    }
+
+    // One-time Gmail Login & Checkout Session Helpers
+    const loginCheckoutBackdrop = document.getElementById('loginCheckoutBackdrop');
+    const loginCheckoutCard = document.getElementById('loginCheckoutCard');
+    const closeLoginCheckoutBtn = document.getElementById('closeLoginCheckoutBtn');
+    const loginCheckoutForm = document.getElementById('loginCheckoutForm');
+    const checkoutEmailInput = document.getElementById('checkoutEmailInput');
+    const checkoutPasswordInput = document.getElementById('checkoutPasswordInput');
+    const checkoutAddressInput = document.getElementById('checkoutAddressInput');
+    const gmailErrorMsg = document.getElementById('gmailErrorMsg');
+    const pendingOrderSummary = document.getElementById('pendingOrderSummary');
+    const signOutCustomerBtn = document.getElementById('signOutCustomerBtn');
+
+    let pendingCartItem = null;
+
+    function getCustomerSession() {
+      try {
+        const raw = localStorage.getItem(CUSTOMER_STORAGE_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed.email === 'string' && parsed.email.toLowerCase().endsWith('@gmail.com')) {
+          return parsed;
+        }
+        return null;
+      } catch (err) {
+        return null;
+      }
+    }
+
+    function isCustomerLoggedIn() {
+      return Boolean(getCustomerSession());
+    }
+
+    function saveCustomerSession(email, address) {
+      const sessionData = {
+        email: email.trim().toLowerCase(),
+        address: address.trim(),
+        loggedInAt: Date.now(),
+      };
+      try {
+        localStorage.setItem(CUSTOMER_STORAGE_KEY, JSON.stringify(sessionData));
+      } catch (err) {
+        // Ignore storage errors
+      }
+      renderBag();
+    }
+
+    function clearCustomerSession() {
+      try {
+        localStorage.removeItem(CUSTOMER_STORAGE_KEY);
+      } catch (err) {
+        // Ignore storage errors
+      }
+      renderBag();
+    }
+
+    function openLoginCheckoutModal(silhouette, colorObj, sizeStr) {
+      pendingCartItem = silhouette && colorObj ? { silhouette, colorObj, sizeStr } : null;
+      if (pendingOrderSummary) {
+        pendingOrderSummary.textContent =
+          silhouette && colorObj
+            ? `${silhouette.name} • ${colorObj.name} • ₱${colorObj.price}`
+            : 'Sign in with Gmail to place your order';
+      }
+      if (gmailErrorMsg) {
+        gmailErrorMsg.classList.add('hidden');
+      }
+
+      const existing = getCustomerSession();
+      if (existing) {
+        if (checkoutEmailInput) checkoutEmailInput.value = existing.email;
+        if (checkoutAddressInput) checkoutAddressInput.value = existing.address || '';
+      }
+
+      if (!loginCheckoutBackdrop || !loginCheckoutCard) return;
+      loginCheckoutBackdrop.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        loginCheckoutBackdrop.classList.remove('opacity-0');
+        loginCheckoutBackdrop.classList.add('opacity-100');
+        loginCheckoutCard.classList.remove('scale-95');
+        loginCheckoutCard.classList.add('scale-100');
+      });
+    }
+
+    function closeLoginCheckoutModal() {
+      if (!loginCheckoutBackdrop || !loginCheckoutCard) return;
+      loginCheckoutBackdrop.classList.remove('opacity-100');
+      loginCheckoutBackdrop.classList.add('opacity-0');
+      loginCheckoutCard.classList.remove('scale-100');
+      loginCheckoutCard.classList.add('scale-95');
+      setTimeout(() => {
+        loginCheckoutBackdrop.classList.add('hidden');
+      }, 250);
+    }
+
+    // Shopping Bag & LocalStorage Persistence
+    const bagDrawer = document.getElementById('bagDrawer');
+    const bagBackdrop = document.getElementById('bagBackdrop');
+    const openBagBtn = document.getElementById('openBagBtn');
+    const closeBagBtn = document.getElementById('closeBagBtn');
+    const clearBagBtn = document.getElementById('clearBagBtn');
+    const bagItemsList = document.getElementById('bagItemsList');
+    const bagTotalItems = document.getElementById('bagTotalItems');
+    const bagSubtotalPrice = document.getElementById('bagSubtotalPrice');
+    const bagCountBadge = document.getElementById('bagCountBadge');
+    const bagCustomerAccountBox = document.getElementById('bagCustomerAccountBox');
+    const bagCustomerEmail = document.getElementById('bagCustomerEmail');
+    const bagCustomerAddress = document.getElementById('bagCustomerAddress');
+    const toast = document.getElementById('toast');
+    const toastMessage = document.getElementById('toastMessage');
+
+    let toastTimer = null;
+
+    function showToast(msg) {
+      if (!toast || !toastMessage) return;
+      toastMessage.textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-2', 'pointer-events-none');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'translate-y-2', 'pointer-events-none');
+      }, 2200);
+    }
+
+    function readCart() {
+      try {
+        const raw = localStorage.getItem(CART_STORAGE_KEY);
+        if (!raw) return [];
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (err) {
+        return [];
+      }
+    }
+
+    function saveCart(items) {
+      try {
+        localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(items));
+      } catch (err) {
+        // Ignore storage errors
+      }
+      renderBag();
+    }
+
+    function addToBag(silhouette, colorObj, sizeStr) {
+      const items = readCart();
+      const itemName = `${silhouette.name}`;
+      const unitPrice = Number(colorObj.price) || 500;
+      const existingIdx = items.findIndex(
+        (entry) =>
+          entry.name === itemName &&
+          (entry.colorway || '') === colorObj.name &&
+          (entry.size || '') === sizeStr
+      );
+
+      if (existingIdx >= 0) {
+        items[existingIdx].qty = (Number(items[existingIdx].qty) || 1) + 1;
+        items[existingIdx].price = unitPrice;
+      } else {
+        items.push({
+          id: `${silhouette.id}-${colorObj.name}-${sizeStr}`,
+          name: itemName,
+          colorway: colorObj.name,
+          size: sizeStr,
+          price: unitPrice,
+          qty: 1,
+        });
+      }
+
+      saveCart(items);
+      showToast(`Added ${silhouette.name} (${colorObj.name} • ₱${unitPrice}) to bag`);
+    }
+
+    function updateQty(index, delta) {
+      const items = readCart();
+      if (!items[index]) return;
+      const nextQty = (Number(items[index].qty) || 1) + delta;
+      if (nextQty <= 0) {
+        items.splice(index, 1);
+      } else {
+        items[index].qty = nextQty;
+      }
+      saveCart(items);
+    }
+
+    function removeItem(index) {
+      const items = readCart();
+      if (!items[index]) return;
+      items.splice(index, 1);
+      saveCart(items);
+    }
+
+    function renderBag() {
+      const items = readCart();
+      const totalQty = items.reduce((sum, item) => sum + (Number(item.qty) || 1), 0);
+      const subtotalPeso = items.reduce(
+        (sum, item) => sum + (Number(item.price) || 0) * (Number(item.qty) || 1),
+        0
+      );
+      const session = getCustomerSession();
+
+      if (bagCustomerAccountBox) {
+        if (session) {
+          bagCustomerAccountBox.classList.remove('hidden');
+          if (bagCustomerEmail) bagCustomerEmail.textContent = session.email;
+          if (bagCustomerAddress) bagCustomerAddress.textContent = session.address;
+        } else {
+          bagCustomerAccountBox.classList.add('hidden');
+        }
+      }
+
+      if (bagCountBadge) bagCountBadge.textContent = String(totalQty);
+      if (bagTotalItems) bagTotalItems.textContent = `${totalQty} ${totalQty === 1 ? 'pc' : 'pcs'}`;
+      if (bagSubtotalPrice) bagSubtotalPrice.textContent = `₱${subtotalPeso.toLocaleString()}`;
+
+      if (!bagItemsList) return;
+      bagItemsList.innerHTML = '';
+
+      if (items.length === 0) {
+        const emptyEl = document.createElement('p');
+        emptyEl.className = 'text-xs text-taupe italic text-center py-12';
+        emptyEl.textContent = 'Your bag is currently empty.';
+        bagItemsList.appendChild(emptyEl);
+        return;
+      }
+
+      items.forEach((item, idx) => {
+        const qty = Number(item.qty) || 1;
+        const unitPrice = Number(item.price) || 0;
+        const row = document.createElement('div');
+        row.className = 'glass-pill rounded-2xl p-4 flex items-center justify-between gap-3';
+
+        const info = document.createElement('div');
+        const title = document.createElement('p');
+        title.className = 'text-sm font-semibold text-ink';
+        title.textContent = item.name || 'exPENsive Item';
+
+        const meta = document.createElement('p');
+        meta.className = 'text-xs text-taupe mt-0.5';
+        const parts = [];
+        if (item.colorway) parts.push(item.colorway);
+        if (item.size) parts.push(item.size);
+        if (unitPrice > 0) parts.push(`₱${(unitPrice * qty).toLocaleString()}`);
+        meta.textContent = parts.join(' • ');
+
+        info.appendChild(title);
+        info.appendChild(meta);
+
+        const controls = document.createElement('div');
+        controls.className = 'flex items-center gap-2';
+
+        const decBtn = document.createElement('button');
+        decBtn.type = 'button';
+        decBtn.className = 'w-7 h-7 rounded-full glass-pill text-xs font-medium text-charcoal hover:text-espresso cursor-pointer';
+        decBtn.textContent = '−';
+        decBtn.setAttribute('aria-label', 'Decrease quantity');
+        decBtn.addEventListener('click', () => updateQty(idx, -1));
+
+        const qtySpan = document.createElement('span');
+        qtySpan.className = 'text-xs font-medium text-ink min-w-[1.25rem] text-center';
+        qtySpan.textContent = String(qty);
+
+        const incBtn = document.createElement('button');
+        incBtn.type = 'button';
+        incBtn.className = 'w-7 h-7 rounded-full glass-pill text-xs font-medium text-charcoal hover:text-espresso cursor-pointer';
+        incBtn.textContent = '+';
+        incBtn.setAttribute('aria-label', 'Increase quantity');
+        incBtn.addEventListener('click', () => updateQty(idx, 1));
+
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'ml-1 text-xs text-taupe hover:text-espresso cursor-pointer px-1';
+        delBtn.textContent = '×';
+        delBtn.setAttribute('aria-label', 'Remove item');
+        delBtn.addEventListener('click', () => removeItem(idx));
+
+        controls.appendChild(decBtn);
+        controls.appendChild(qtySpan);
+        controls.appendChild(incBtn);
+        controls.appendChild(delBtn);
+
+        row.appendChild(info);
+        row.appendChild(controls);
+        bagItemsList.appendChild(row);
+      });
+    }
+
+    function openBagDrawer() {
+      if (!bagDrawer || !bagBackdrop) return;
+      renderBag();
+      bagBackdrop.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        bagBackdrop.classList.remove('opacity-0');
+        bagBackdrop.classList.add('opacity-100');
+        bagDrawer.classList.remove('translate-x-[110%]');
+        bagDrawer.classList.add('translate-x-0');
+      });
+    }
+
+    function closeBagDrawer() {
+      if (!bagDrawer || !bagBackdrop) return;
+      bagBackdrop.classList.remove('opacity-100');
+      bagBackdrop.classList.add('opacity-0');
+      bagDrawer.classList.remove('translate-x-0');
+      bagDrawer.classList.add('translate-x-[110%]');
+      setTimeout(() => {
+        bagBackdrop.classList.add('hidden');
+      }, 300);
+    }
+
+    // Customer Order Placement & Status Monitoring
+    const openOrdersBtn = document.getElementById('openOrdersBtn');
+    const ordersCountBadge = document.getElementById('ordersCountBadge');
+    const placeOrderBtn = document.getElementById('placeOrderBtn');
+    const ordersModalBackdrop = document.getElementById('ordersModalBackdrop');
+    const ordersModalCard = document.getElementById('ordersModalCard');
+    const closeOrdersModalBtn = document.getElementById('closeOrdersModalBtn');
+    const ordersListContainer = document.getElementById('ordersListContainer');
+
+    function readOrders() {
+      try {
+        const raw = localStorage.getItem(ORDERS_STORAGE_KEY);
+        if (!raw) return [];
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (err) {
+        return [];
+      }
+    }
+
+    function saveOrders(orders) {
+      try {
+        localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(orders));
+      } catch (err) {
+        // Ignore storage errors
+      }
+      renderOrders();
+    }
+
+    function createOrderFromBag() {
+      const bagItems = readCart();
+      if (bagItems.length === 0) {
+        showToast('Your bag is empty');
+        return;
+      }
+
+      const session = getCustomerSession();
+      if (!session) {
+        openLoginCheckoutModal(null, null, null);
+        showToast('Sign in with Gmail first to place order');
+        return;
+      }
+
+      const totalQty = bagItems.reduce((sum, item) => sum + (Number(item.qty) || 1), 0);
+      const totalPeso = bagItems.reduce(
+        (sum, item) => sum + (Number(item.price) || 0) * (Number(item.qty) || 1),
+        0
+      );
+
+      const orderCode = `EXP-${Math.floor(100000 + Math.random() * 900000)}`;
+      const newOrder = {
+        id: orderCode,
+        createdAt: new Date().toLocaleString(),
+        stageIndex: 0,
+        email: session.email,
+        address: session.address,
+        items: bagItems.map((it) => ({
+          name: it.name,
+          colorway: it.colorway,
+          size: it.size,
+          price: Number(it.price) || 0,
+          qty: Number(it.qty) || 1,
+        })),
+        totalQty,
+        totalPeso,
+      };
+
+      const orders = readOrders();
+      orders.unshift(newOrder);
+      saveOrders(orders);
+      saveCart([]);
+      closeBagDrawer();
+      openOrdersModal();
+      showToast(`Order ${orderCode} placed — monitoring status`);
+    }
+
+    function renderOrders() {
+      const orders = readOrders();
+      if (ordersCountBadge) {
+        ordersCountBadge.textContent = String(orders.length);
+      }
+
+      if (!ordersListContainer) return;
+      ordersListContainer.innerHTML = '';
+
+      if (orders.length === 0) {
+        const empty = document.createElement('p');
+        empty.className = 'text-xs text-taupe italic text-center py-10';
+        empty.textContent = 'No placed orders yet. Add items to your bag and place an order to monitor your product status.';
+        ordersListContainer.appendChild(empty);
+        return;
+      }
+
+      orders.forEach((order) => {
+        const currentStageIdx = Math.min(
+          Math.max(Number(order.stageIndex) || 0, 0),
+          ORDER_STAGES.length - 1
+        );
+        const currentStage = ORDER_STAGES[currentStageIdx];
+
+        const orderCard = document.createElement('div');
+        orderCard.className = 'bg-[#F7F0E7]/85 border border-olive-band/25 rounded-[1.75rem] p-4 sm:p-5 space-y-4 shadow-xs';
+
+        const header = document.createElement('div');
+        header.className = 'flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-taupe/15';
+
+        const idGroup = document.createElement('div');
+        const idTitle = document.createElement('p');
+        idTitle.className = 'text-sm font-bold text-ink tracking-wide';
+        idTitle.textContent = `Order #${order.id}`;
+
+        const metaSub = document.createElement('p');
+        metaSub.className = 'text-[11px] text-taupe';
+        metaSub.textContent = `${order.createdAt || ''} • ${order.email || ''}`;
+
+        idGroup.appendChild(idTitle);
+        idGroup.appendChild(metaSub);
+
+        const statusBadge = document.createElement('span');
+        statusBadge.className = 'px-3.5 py-1 rounded-full bg-espresso text-offwhite text-[10px] sm:text-xs font-semibold uppercase tracking-[0.14em]';
+        statusBadge.textContent = currentStage.label;
+
+        header.appendChild(idGroup);
+        header.appendChild(statusBadge);
+
+        const stepper = document.createElement('div');
+        stepper.className = 'grid grid-cols-2 sm:grid-cols-4 gap-2';
+
+        ORDER_STAGES.forEach((st, stIdx) => {
+          const isCompleted = stIdx <= currentStageIdx;
+          const isCurrent = stIdx === currentStageIdx;
+          const stepBox = document.createElement('div');
+          stepBox.className = `rounded-2xl px-3 py-2 border text-left transition-colors ${
+            isCurrent
+              ? 'bg-sage/35 border-espresso/50'
+              : isCompleted
+              ? 'bg-[#D8E2D4]/70 border-olive-band/30'
+              : 'bg-cream/50 border-taupe/15 opacity-60'
+          }`;
+
+          const stepTitle = document.createElement('p');
+          stepTitle.className = 'text-[11px] font-bold text-ink';
+          stepTitle.textContent = `${stIdx + 1}. ${st.label}`;
+
+          const stepDesc = document.createElement('p');
+          stepDesc.className = 'text-[10px] text-charcoal/75 mt-0.5 leading-snug';
+          stepDesc.textContent = st.detail;
+
+          stepBox.appendChild(stepTitle);
+          stepBox.appendChild(stepDesc);
+          stepper.appendChild(stepBox);
+        });
+
+        const itemsWrap = document.createElement('div');
+        itemsWrap.className = 'space-y-1.5 text-xs';
+        (order.items || []).forEach((it) => {
+          const line = document.createElement('div');
+          line.className = 'flex items-center justify-between text-charcoal/90';
+          const left = document.createElement('span');
+          left.textContent = `${it.qty}x ${it.name} (${it.colorway || 'Standard'}, ${it.size || 'OS'})`;
+          const right = document.createElement('span');
+          right.className = 'font-medium text-ink';
+          right.textContent = `₱${((Number(it.price) || 0) * (Number(it.qty) || 1)).toLocaleString()}`;
+          line.appendChild(left);
+          line.appendChild(right);
+          itemsWrap.appendChild(line);
+        });
+
+        const footer = document.createElement('div');
+        footer.className = 'pt-3 border-t border-taupe/15 flex flex-col sm:flex-row sm:items-center justify-between gap-3';
+
+        const addrInfo = document.createElement('div');
+        addrInfo.className = 'text-xs min-w-0';
+        addrInfo.innerHTML = `<span class="text-taupe">Ship to:</span> <span class="font-medium text-ink">${order.address || 'Saved Address'}</span> • <span class="font-semibold text-espresso">₱${(Number(order.totalPeso) || 0).toLocaleString()}</span>`;
+
+        const stagePill = document.createElement('span');
+        stagePill.className = 'px-4 py-1.5 rounded-full bg-[#D8E2D4] text-moss text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.14em] shrink-0';
+        stagePill.textContent = currentStage.label;
+
+        footer.appendChild(addrInfo);
+        footer.appendChild(stagePill);
+
+        orderCard.appendChild(header);
+        orderCard.appendChild(stepper);
+        orderCard.appendChild(itemsWrap);
+        orderCard.appendChild(footer);
+        ordersListContainer.appendChild(orderCard);
+      });
+    }
+
+    function openOrdersModal() {
+      if (!ordersModalBackdrop || !ordersModalCard) return;
+      renderOrders();
+      ordersModalBackdrop.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        ordersModalBackdrop.classList.remove('opacity-0');
+        ordersModalBackdrop.classList.add('opacity-100');
+        ordersModalCard.classList.remove('scale-95');
+        ordersModalCard.classList.add('scale-100');
+      });
+    }
+
+    function closeOrdersModal() {
+      if (!ordersModalBackdrop || !ordersModalCard) return;
+      ordersModalBackdrop.classList.remove('opacity-100');
+      ordersModalBackdrop.classList.add('opacity-0');
+      ordersModalCard.classList.remove('scale-100');
+      ordersModalCard.classList.add('scale-95');
+      setTimeout(() => {
+        ordersModalBackdrop.classList.add('hidden');
+      }, 250);
+    }
+
+    if (searchInput) {
+      searchInput.addEventListener('input', renderSilhouettes);
+    }
+
+    if (resetSearchBtn) {
+      resetSearchBtn.addEventListener('click', () => {
+        if (searchInput) searchInput.value = '';
+        renderSilhouettes();
+      });
+    }
+
+    if (closeOptionsModalBtn) closeOptionsModalBtn.addEventListener('click', closeOptionsModal);
+    if (optionsModalBackdrop) {
+      optionsModalBackdrop.addEventListener('click', (e) => {
+        if (e.target === optionsModalBackdrop) closeOptionsModal();
+      });
+    }
+
+    if (closeLoginCheckoutBtn) {
+      closeLoginCheckoutBtn.addEventListener('click', closeLoginCheckoutModal);
+    }
+
+    if (loginCheckoutBackdrop) {
+      loginCheckoutBackdrop.addEventListener('click', (e) => {
+        if (e.target === loginCheckoutBackdrop) closeLoginCheckoutModal();
+      });
+    }
+
+    if (loginCheckoutForm) {
+      loginCheckoutForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const emailVal = (checkoutEmailInput ? checkoutEmailInput.value : '').trim().toLowerCase();
+        const addressVal = (checkoutAddressInput ? checkoutAddressInput.value : '').trim();
+
+        if (!emailVal.endsWith('@gmail.com') || emailVal.indexOf('@') <= 0) {
+          if (gmailErrorMsg) gmailErrorMsg.classList.remove('hidden');
+          if (checkoutEmailInput) checkoutEmailInput.focus();
+          return;
+        }
+
+        if (gmailErrorMsg) gmailErrorMsg.classList.add('hidden');
+        saveCustomerSession(emailVal, addressVal);
+
+        const itemToAdd = pendingCartItem;
+        pendingCartItem = null;
+        closeLoginCheckoutModal();
+
+        if (checkoutPasswordInput) checkoutPasswordInput.value = '';
+        if (itemToAdd) {
+          addToBag(itemToAdd.silhouette, itemToAdd.colorObj, itemToAdd.sizeStr);
+        } else if (readCart().length > 0) {
+          createOrderFromBag();
+        }
+        showToast(`Connected ${emailVal}`);
+      });
+    }
+
+    if (signOutCustomerBtn) {
+      signOutCustomerBtn.addEventListener('click', () => {
+        clearCustomerSession();
+        showToast('Signed out of Gmail session');
+      });
+    }
+
+    if (openBagBtn) openBagBtn.addEventListener('click', openBagDrawer);
+    if (closeBagBtn) closeBagBtn.addEventListener('click', closeBagDrawer);
+    if (bagBackdrop) bagBackdrop.addEventListener('click', closeBagDrawer);
+    if (clearBagBtn) {
+      clearBagBtn.addEventListener('click', () => {
+        saveCart([]);
+        showToast('Cleared bag');
+      });
+    }
+
+    if (placeOrderBtn) {
+      placeOrderBtn.addEventListener('click', createOrderFromBag);
+    }
+
+    if (openOrdersBtn) {
+      openOrdersBtn.addEventListener('click', openOrdersModal);
+    }
+
+    if (closeOrdersModalBtn) {
+      closeOrdersModalBtn.addEventListener('click', closeOrdersModal);
+    }
+
+    if (ordersModalBackdrop) {
+      ordersModalBackdrop.addEventListener('click', (e) => {
+        if (e.target === ordersModalBackdrop) closeOrdersModal();
+      });
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeBagDrawer();
+        closeOptionsModal();
+        closeLoginCheckoutModal();
+        closeOrdersModal();
+      }
+    });
+
+    window.addEventListener('storage', (e) => {
+      if (e.key === CART_STORAGE_KEY || e.key === CUSTOMER_STORAGE_KEY || e.key === ORDERS_STORAGE_KEY) {
+        renderBag();
+        renderOrders();
+      }
+    });
+
+    renderSilhouettes();
+    renderBag();
+    renderOrders();
+  </script>
+</body>
+</html>
