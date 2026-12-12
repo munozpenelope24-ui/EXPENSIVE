@@ -357,6 +357,20 @@
           ></textarea>
         </div>
 
+        <div class="bg-[#BCC2B4] rounded-full px-5 py-3.5 flex items-center gap-2.5 focus-within:ring-2 focus-within:ring-espresso/40 transition-all">
+          <label for="checkoutPaymentInput" class="text-sm text-ink font-medium shrink-0 select-none">Mode of Payment:</label>
+          <select
+            id="checkoutPaymentInput"
+            required
+            class="w-full bg-transparent text-sm text-ink focus:outline-none cursor-pointer"
+          >
+            <option value="Cash on Delivery (COD)">Cash on Delivery (COD)</option>
+            <option value="GCash">GCash</option>
+            <option value="Maya">Maya</option>
+            <option value="Bank Transfer">Bank Transfer</option>
+          </select>
+        </div>
+
         <div class="pt-2">
           <button type="submit"
                   class="w-full bg-espresso hover:bg-moss text-offwhite text-xs uppercase tracking-[0.18em] font-medium py-4 rounded-full transition-colors cursor-pointer shadow-sm">
@@ -424,11 +438,22 @@
         <div class="min-w-0">
           <p id="bagCustomerEmail" class="font-medium text-ink truncate"></p>
           <p id="bagCustomerAddress" class="text-[11px] text-taupe truncate mt-0.5"></p>
+          <p id="bagCustomerPayment" class="text-[11px] text-moss font-medium truncate mt-0.5"></p>
         </div>
         <button type="button" id="signOutCustomerBtn"
                 class="text-[10px] uppercase tracking-[0.14em] text-espresso hover:underline font-medium shrink-0 cursor-pointer">
           Switch Gmail
         </button>
+      </div>
+      <div class="flex items-center justify-between text-sm">
+        <span class="text-charcoal/75 uppercase tracking-[0.16em] text-xs">Mode of Payment</span>
+        <select id="bagPaymentSelect" aria-label="Mode of Payment"
+                class="glass-pill rounded-full px-3 py-1.5 text-xs font-medium text-ink focus:outline-none focus:ring-2 focus:ring-espresso/40 cursor-pointer">
+          <option value="Cash on Delivery (COD)">Cash on Delivery (COD)</option>
+          <option value="GCash">GCash</option>
+          <option value="Maya">Maya</option>
+          <option value="Bank Transfer">Bank Transfer</option>
+        </select>
       </div>
       <div class="flex items-center justify-between text-sm">
         <span class="text-charcoal/75 uppercase tracking-[0.16em] text-xs">Total Items</span>
@@ -866,9 +891,11 @@
     const checkoutEmailInput = document.getElementById('checkoutEmailInput');
     const checkoutPasswordInput = document.getElementById('checkoutPasswordInput');
     const checkoutAddressInput = document.getElementById('checkoutAddressInput');
+    const checkoutPaymentInput = document.getElementById('checkoutPaymentInput');
     const gmailErrorMsg = document.getElementById('gmailErrorMsg');
     const pendingOrderSummary = document.getElementById('pendingOrderSummary');
     const signOutCustomerBtn = document.getElementById('signOutCustomerBtn');
+    const bagPaymentSelect = document.getElementById('bagPaymentSelect');
 
     let pendingCartItem = null;
 
@@ -890,10 +917,18 @@
       return Boolean(getCustomerSession());
     }
 
-    function saveCustomerSession(email, address) {
+    function saveCustomerSession(email, address, paymentMethod) {
+      const existing = getCustomerSession();
+      const chosenPayment =
+        paymentMethod ||
+        (bagPaymentSelect && bagPaymentSelect.value) ||
+        (existing && existing.paymentMethod) ||
+        'Cash on Delivery (COD)';
+
       const sessionData = {
         email: email.trim().toLowerCase(),
         address: address.trim(),
+        paymentMethod: chosenPayment,
         loggedInAt: Date.now(),
       };
       try {
@@ -902,6 +937,13 @@
         // Ignore storage errors
       }
       renderBag();
+    }
+
+    function updateSelectedPaymentMethod(paymentMethod) {
+      const existing = getCustomerSession();
+      if (existing) {
+        saveCustomerSession(existing.email, existing.address, paymentMethod);
+      }
     }
 
     function clearCustomerSession() {
@@ -919,7 +961,7 @@
         pendingOrderSummary.textContent =
           silhouette && colorObj
             ? `${silhouette.name} • ${colorObj.name} • ₱${colorObj.price}`
-            : 'Sign in with Gmail to place your order';
+            : 'Sign in with Gmail to proceed with your order';
       }
       if (gmailErrorMsg) {
         gmailErrorMsg.classList.add('hidden');
@@ -929,6 +971,11 @@
       if (existing) {
         if (checkoutEmailInput) checkoutEmailInput.value = existing.email;
         if (checkoutAddressInput) checkoutAddressInput.value = existing.address || '';
+        if (checkoutPaymentInput && existing.paymentMethod) {
+          checkoutPaymentInput.value = existing.paymentMethod;
+        }
+      } else if (checkoutPaymentInput && bagPaymentSelect) {
+        checkoutPaymentInput.value = bagPaymentSelect.value || 'Cash on Delivery (COD)';
       }
 
       if (!loginCheckoutBackdrop || !loginCheckoutCard) return;
@@ -965,6 +1012,14 @@
     const bagCustomerAccountBox = document.getElementById('bagCustomerAccountBox');
     const bagCustomerEmail = document.getElementById('bagCustomerEmail');
     const bagCustomerAddress = document.getElementById('bagCustomerAddress');
+    const bagCustomerPayment = document.getElementById('bagCustomerPayment');
+    const openOrdersBtn = document.getElementById('openOrdersBtn');
+    const ordersCountBadge = document.getElementById('ordersCountBadge');
+    const placeOrderBtn = document.getElementById('placeOrderBtn');
+    const ordersModalBackdrop = document.getElementById('ordersModalBackdrop');
+    const ordersModalCard = document.getElementById('ordersModalCard');
+    const closeOrdersModalBtn = document.getElementById('closeOrdersModalBtn');
+    const ordersListContainer = document.getElementById('ordersListContainer');
     const toast = document.getElementById('toast');
     const toastMessage = document.getElementById('toastMessage');
 
@@ -973,13 +1028,13 @@
     function showToast(msg) {
       if (!toast || !toastMessage) return;
       toastMessage.textContent = msg;
-      toast.classList.remove('opacity-0', 'translate-y-2', 'pointer-events-none');
+      toast.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-2');
       toast.classList.add('opacity-100', 'translate-y-0');
-      clearTimeout(toastTimer);
+      if (toastTimer) clearTimeout(toastTimer);
       toastTimer = setTimeout(() => {
         toast.classList.remove('opacity-100', 'translate-y-0');
-        toast.classList.add('opacity-0', 'translate-y-2', 'pointer-events-none');
-      }, 2200);
+        toast.classList.add('opacity-0', 'pointer-events-none', 'translate-y-2');
+      }, 2400);
     }
 
     function readCart() {
@@ -1002,152 +1057,170 @@
       renderBag();
     }
 
-    function addToBag(silhouette, colorObj, sizeStr) {
+    function updateBagItemQty(itemIndex, delta) {
       const items = readCart();
-      const itemName = `${silhouette.name}`;
-      const unitPrice = Number(colorObj.price) || 500;
+      const target = items[itemIndex];
+      if (!target) return;
+
+      const nextQty = (Number(target.qty) || 1) + delta;
+      if (nextQty <= 0) {
+        items.splice(itemIndex, 1);
+      } else {
+        target.qty = nextQty;
+      }
+      saveCart(items);
+    }
+
+    function removeBagItem(itemIndex) {
+      const items = readCart();
+      if (itemIndex < 0 || itemIndex >= items.length) return;
+      items.splice(itemIndex, 1);
+      saveCart(items);
+      showToast('Removed item from bag');
+    }
+
+    function addToBag(silhouette, colorObj, sizeStr) {
+      if (!silhouette || !colorObj) return;
+      const items = readCart();
+      const chosenSize = sizeStr || ((silhouette.sizes && silhouette.sizes[0]) || 'OS');
+      const unitPrice = Number(colorObj.price) || 450;
+
       const existingIdx = items.findIndex(
-        (entry) =>
-          entry.name === itemName &&
-          (entry.colorway || '') === colorObj.name &&
-          (entry.size || '') === sizeStr
+        (it) =>
+          it.id === silhouette.id &&
+          it.colorway === colorObj.name &&
+          it.size === chosenSize
       );
 
-      if (existingIdx >= 0) {
+      if (existingIdx > -1) {
         items[existingIdx].qty = (Number(items[existingIdx].qty) || 1) + 1;
         items[existingIdx].price = unitPrice;
       } else {
         items.push({
-          id: `${silhouette.id}-${colorObj.name}-${sizeStr}`,
-          name: itemName,
+          id: silhouette.id,
+          name: silhouette.name,
           colorway: colorObj.name,
-          size: sizeStr,
+          hex: colorObj.hex || '#889E8B',
+          size: chosenSize,
           price: unitPrice,
           qty: 1,
         });
       }
 
       saveCart(items);
-      showToast(`Added ${silhouette.name} (${colorObj.name} • ₱${unitPrice}) to bag`);
-    }
-
-    function updateQty(index, delta) {
-      const items = readCart();
-      if (!items[index]) return;
-      const nextQty = (Number(items[index].qty) || 1) + delta;
-      if (nextQty <= 0) {
-        items.splice(index, 1);
-      } else {
-        items[index].qty = nextQty;
-      }
-      saveCart(items);
-    }
-
-    function removeItem(index) {
-      const items = readCart();
-      if (!items[index]) return;
-      items.splice(index, 1);
-      saveCart(items);
+      showToast(`Added ${silhouette.name} (${colorObj.name}) to bag`);
     }
 
     function renderBag() {
       const items = readCart();
+      const session = getCustomerSession();
+
       const totalQty = items.reduce((sum, item) => sum + (Number(item.qty) || 1), 0);
       const subtotalPeso = items.reduce(
         (sum, item) => sum + (Number(item.price) || 0) * (Number(item.qty) || 1),
         0
       );
-      const session = getCustomerSession();
+
+      if (bagCountBadge) bagCountBadge.textContent = String(totalQty);
+      if (bagTotalItems) bagTotalItems.textContent = `${totalQty} ${totalQty === 1 ? 'pc' : 'pcs'}`;
+      if (bagSubtotalPrice) bagSubtotalPrice.textContent = `₱${subtotalPeso.toLocaleString()}`;
 
       if (bagCustomerAccountBox) {
         if (session) {
           bagCustomerAccountBox.classList.remove('hidden');
           if (bagCustomerEmail) bagCustomerEmail.textContent = session.email;
           if (bagCustomerAddress) bagCustomerAddress.textContent = session.address;
+          if (bagCustomerPayment) {
+            bagCustomerPayment.textContent = `Payment: ${session.paymentMethod || 'Cash on Delivery (COD)'}`;
+          }
+          if (bagPaymentSelect && session.paymentMethod) {
+            bagPaymentSelect.value = session.paymentMethod;
+          }
         } else {
           bagCustomerAccountBox.classList.add('hidden');
         }
       }
 
-      if (bagCountBadge) bagCountBadge.textContent = String(totalQty);
-      if (bagTotalItems) bagTotalItems.textContent = `${totalQty} ${totalQty === 1 ? 'pc' : 'pcs'}`;
-      if (bagSubtotalPrice) bagSubtotalPrice.textContent = `₱${subtotalPeso.toLocaleString()}`;
-
       if (!bagItemsList) return;
       bagItemsList.innerHTML = '';
 
       if (items.length === 0) {
-        const emptyEl = document.createElement('p');
-        emptyEl.className = 'text-xs text-taupe italic text-center py-12';
-        emptyEl.textContent = 'Your bag is currently empty.';
-        bagItemsList.appendChild(emptyEl);
+        const emptyMsg = document.createElement('p');
+        emptyMsg.className = 'text-xs text-taupe italic text-center py-12';
+        emptyMsg.textContent = 'Your bag is currently empty.';
+        bagItemsList.appendChild(emptyMsg);
         return;
       }
 
       items.forEach((item, idx) => {
         const qty = Number(item.qty) || 1;
         const unitPrice = Number(item.price) || 0;
+        const lineTotal = unitPrice * qty;
+
         const row = document.createElement('div');
-        row.className = 'glass-pill rounded-2xl p-4 flex items-center justify-between gap-3';
+        row.className = 'bg-[#F7F0E7]/90 border border-olive-band/25 rounded-2xl p-3.5 flex items-center justify-between gap-3 shadow-2xs';
 
-        const info = document.createElement('div');
+        const left = document.createElement('div');
+        left.className = 'min-w-0 flex-1';
+
         const title = document.createElement('p');
-        title.className = 'text-sm font-semibold text-ink';
-        title.textContent = item.name || 'exPENsive Item';
+        title.className = 'text-xs sm:text-sm font-bold text-ink truncate';
+        title.textContent = item.name;
 
-        const meta = document.createElement('p');
-        meta.className = 'text-xs text-taupe mt-0.5';
-        const parts = [];
-        if (item.colorway) parts.push(item.colorway);
-        if (item.size) parts.push(item.size);
-        if (unitPrice > 0) parts.push(`₱${(unitPrice * qty).toLocaleString()}`);
-        meta.textContent = parts.join(' • ');
+        const sub = document.createElement('p');
+        sub.className = 'text-[11px] text-taupe truncate mt-0.5';
+        sub.textContent = `${item.colorway || 'Classic'} • Size ${item.size || 'OS'} • ₱${unitPrice.toLocaleString()} each`;
 
-        info.appendChild(title);
-        info.appendChild(meta);
+        const linePrice = document.createElement('p');
+        linePrice.className = 'text-xs font-semibold text-espresso mt-1';
+        linePrice.textContent = `₱${lineTotal.toLocaleString()}`;
+
+        left.appendChild(title);
+        left.appendChild(sub);
+        left.appendChild(linePrice);
 
         const controls = document.createElement('div');
-        controls.className = 'flex items-center gap-2';
+        controls.className = 'flex items-center gap-1.5 shrink-0';
 
         const decBtn = document.createElement('button');
         decBtn.type = 'button';
-        decBtn.className = 'w-7 h-7 rounded-full glass-pill text-xs font-medium text-charcoal hover:text-espresso cursor-pointer';
+        decBtn.className = 'glass-pill hover:bg-espresso hover:text-offwhite w-7 h-7 rounded-full text-xs font-bold flex items-center justify-center transition-colors cursor-pointer';
         decBtn.textContent = '−';
-        decBtn.setAttribute('aria-label', 'Decrease quantity');
-        decBtn.addEventListener('click', () => updateQty(idx, -1));
+        decBtn.setAttribute('aria-label', `Decrease quantity of ${item.name}`);
+        decBtn.addEventListener('click', () => updateBagItemQty(idx, -1));
 
         const qtySpan = document.createElement('span');
-        qtySpan.className = 'text-xs font-medium text-ink min-w-[1.25rem] text-center';
+        qtySpan.className = 'text-xs font-semibold text-ink min-w-[1.25rem] text-center';
         qtySpan.textContent = String(qty);
 
         const incBtn = document.createElement('button');
         incBtn.type = 'button';
-        incBtn.className = 'w-7 h-7 rounded-full glass-pill text-xs font-medium text-charcoal hover:text-espresso cursor-pointer';
+        incBtn.className = 'glass-pill hover:bg-espresso hover:text-offwhite w-7 h-7 rounded-full text-xs font-bold flex items-center justify-center transition-colors cursor-pointer';
         incBtn.textContent = '+';
-        incBtn.setAttribute('aria-label', 'Increase quantity');
-        incBtn.addEventListener('click', () => updateQty(idx, 1));
+        incBtn.setAttribute('aria-label', `Increase quantity of ${item.name}`);
+        incBtn.addEventListener('click', () => updateBagItemQty(idx, 1));
 
-        const delBtn = document.createElement('button');
-        delBtn.type = 'button';
-        delBtn.className = 'ml-1 text-xs text-taupe hover:text-espresso cursor-pointer px-1';
-        delBtn.textContent = '×';
-        delBtn.setAttribute('aria-label', 'Remove item');
-        delBtn.addEventListener('click', () => removeItem(idx));
+        const rmBtn = document.createElement('button');
+        rmBtn.type = 'button';
+        rmBtn.className = 'text-taupe hover:text-espresso text-xs font-semibold px-1.5 py-1 transition-colors cursor-pointer';
+        rmBtn.textContent = '×';
+        rmBtn.setAttribute('aria-label', `Remove ${item.name}`);
+        rmBtn.addEventListener('click', () => removeBagItem(idx));
 
         controls.appendChild(decBtn);
         controls.appendChild(qtySpan);
         controls.appendChild(incBtn);
-        controls.appendChild(delBtn);
+        controls.appendChild(rmBtn);
 
-        row.appendChild(info);
+        row.appendChild(left);
         row.appendChild(controls);
         bagItemsList.appendChild(row);
       });
     }
 
     function openBagDrawer() {
-      if (!bagDrawer || !bagBackdrop) return;
       renderBag();
+      if (!bagBackdrop || !bagDrawer) return;
       bagBackdrop.classList.remove('hidden');
       requestAnimationFrame(() => {
         bagBackdrop.classList.remove('opacity-0');
@@ -1158,24 +1231,15 @@
     }
 
     function closeBagDrawer() {
-      if (!bagDrawer || !bagBackdrop) return;
+      if (!bagBackdrop || !bagDrawer) return;
       bagBackdrop.classList.remove('opacity-100');
       bagBackdrop.classList.add('opacity-0');
       bagDrawer.classList.remove('translate-x-0');
       bagDrawer.classList.add('translate-x-[110%]');
       setTimeout(() => {
         bagBackdrop.classList.add('hidden');
-      }, 300);
+      }, 280);
     }
-
-    // Customer Order Placement & Status Monitoring
-    const openOrdersBtn = document.getElementById('openOrdersBtn');
-    const ordersCountBadge = document.getElementById('ordersCountBadge');
-    const placeOrderBtn = document.getElementById('placeOrderBtn');
-    const ordersModalBackdrop = document.getElementById('ordersModalBackdrop');
-    const ordersModalCard = document.getElementById('ordersModalCard');
-    const closeOrdersModalBtn = document.getElementById('closeOrdersModalBtn');
-    const ordersListContainer = document.getElementById('ordersListContainer');
 
     function readOrders() {
       try {
@@ -1206,6 +1270,7 @@
 
       const session = getCustomerSession();
       if (!session) {
+        closeBagDrawer();
         openLoginCheckoutModal(null, null, null);
         showToast('Sign in with Gmail first to place order');
         return;
@@ -1216,6 +1281,10 @@
         (sum, item) => sum + (Number(item.price) || 0) * (Number(item.qty) || 1),
         0
       );
+      const paymentMethod =
+        (bagPaymentSelect && bagPaymentSelect.value) ||
+        session.paymentMethod ||
+        'Cash on Delivery (COD)';
 
       const orderCode = `EXP-${Math.floor(100000 + Math.random() * 900000)}`;
       const newOrder = {
@@ -1224,6 +1293,7 @@
         stageIndex: 0,
         email: session.email,
         address: session.address,
+        paymentMethod,
         items: bagItems.map((it) => ({
           name: it.name,
           colorway: it.colorway,
@@ -1241,7 +1311,19 @@
       saveCart([]);
       closeBagDrawer();
       openOrdersModal();
-      showToast(`Order ${orderCode} placed — monitoring status`);
+      showToast(`Order ${orderCode} placed — tracking status`);
+    }
+
+    function advanceOrderStage(orderIndex) {
+      const orders = readOrders();
+      const target = orders[orderIndex];
+      if (!target) return;
+      if (target.stageIndex < ORDER_STAGES.length - 1) {
+        target.stageIndex += 1;
+        target.updatedAt = new Date().toLocaleString();
+        saveOrders(orders);
+        showToast(`${target.id} is now: ${ORDER_STAGES[target.stageIndex].label}`);
+      }
     }
 
     function renderOrders() {
@@ -1261,7 +1343,7 @@
         return;
       }
 
-      orders.forEach((order) => {
+      orders.forEach((order, idx) => {
         const currentStageIdx = Math.min(
           Math.max(Number(order.stageIndex) || 0, 0),
           ORDER_STAGES.length - 1
@@ -1341,14 +1423,23 @@
 
         const addrInfo = document.createElement('div');
         addrInfo.className = 'text-xs min-w-0';
-        addrInfo.innerHTML = `<span class="text-taupe">Ship to:</span> <span class="font-medium text-ink">${order.address || 'Saved Address'}</span> • <span class="font-semibold text-espresso">₱${(Number(order.totalPeso) || 0).toLocaleString()}</span>`;
+        addrInfo.innerHTML = `<span class="text-taupe">Ship to:</span> <span class="font-medium text-ink">${order.address || 'Saved Address'}</span> • <span class="text-taupe">Payment:</span> <span class="font-medium text-ink">${order.paymentMethod || 'Cash on Delivery (COD)'}</span> • <span class="font-semibold text-espresso">₱${(Number(order.totalPeso) || 0).toLocaleString()}</span>`;
 
-        const stagePill = document.createElement('span');
-        stagePill.className = 'px-4 py-1.5 rounded-full bg-[#D8E2D4] text-moss text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.14em] shrink-0';
-        stagePill.textContent = currentStage.label;
+        const actionBtn = document.createElement('button');
+        actionBtn.type = 'button';
+        if (currentStageIdx < ORDER_STAGES.length - 1) {
+          const nextLabel = ORDER_STAGES[currentStageIdx + 1].label;
+          actionBtn.className = 'glass-pill hover:bg-espresso hover:text-offwhite text-charcoal text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.14em] px-4 py-2 rounded-full transition-colors cursor-pointer shrink-0';
+          actionBtn.textContent = `Mark as ${nextLabel}`;
+          actionBtn.addEventListener('click', () => advanceOrderStage(idx));
+        } else {
+          actionBtn.className = 'px-4 py-2 rounded-full bg-[#D8E2D4] text-moss text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.14em] shrink-0 cursor-default';
+          actionBtn.textContent = 'Completed';
+          actionBtn.disabled = true;
+        }
 
         footer.appendChild(addrInfo);
-        footer.appendChild(stagePill);
+        footer.appendChild(actionBtn);
 
         orderCard.appendChild(header);
         orderCard.appendChild(stepper);
@@ -1381,18 +1472,10 @@
       }, 250);
     }
 
-    if (searchInput) {
-      searchInput.addEventListener('input', renderSilhouettes);
+    if (closeOptionsModalBtn) {
+      closeOptionsModalBtn.addEventListener('click', closeOptionsModal);
     }
 
-    if (resetSearchBtn) {
-      resetSearchBtn.addEventListener('click', () => {
-        if (searchInput) searchInput.value = '';
-        renderSilhouettes();
-      });
-    }
-
-    if (closeOptionsModalBtn) closeOptionsModalBtn.addEventListener('click', closeOptionsModal);
     if (optionsModalBackdrop) {
       optionsModalBackdrop.addEventListener('click', (e) => {
         if (e.target === optionsModalBackdrop) closeOptionsModal();
@@ -1409,11 +1492,23 @@
       });
     }
 
+    if (searchInput) {
+      searchInput.addEventListener('input', renderSilhouettes);
+    }
+
+    if (resetSearchBtn) {
+      resetSearchBtn.addEventListener('click', () => {
+        if (searchInput) searchInput.value = '';
+        renderSilhouettes();
+      });
+    }
+
     if (loginCheckoutForm) {
       loginCheckoutForm.addEventListener('submit', (e) => {
         e.preventDefault();
         const emailVal = (checkoutEmailInput ? checkoutEmailInput.value : '').trim().toLowerCase();
         const addressVal = (checkoutAddressInput ? checkoutAddressInput.value : '').trim();
+        const paymentVal = (checkoutPaymentInput ? checkoutPaymentInput.value : 'Cash on Delivery (COD)').trim();
 
         if (!emailVal.endsWith('@gmail.com') || emailVal.indexOf('@') <= 0) {
           if (gmailErrorMsg) gmailErrorMsg.classList.remove('hidden');
@@ -1422,7 +1517,7 @@
         }
 
         if (gmailErrorMsg) gmailErrorMsg.classList.add('hidden');
-        saveCustomerSession(emailVal, addressVal);
+        saveCustomerSession(emailVal, addressVal, paymentVal);
 
         const itemToAdd = pendingCartItem;
         pendingCartItem = null;
@@ -1434,7 +1529,14 @@
         } else if (readCart().length > 0) {
           createOrderFromBag();
         }
-        showToast(`Connected ${emailVal}`);
+        showToast(`Connected ${emailVal} (${paymentVal})`);
+      });
+    }
+
+    if (bagPaymentSelect) {
+      bagPaymentSelect.addEventListener('change', (e) => {
+        updateSelectedPaymentMethod(e.target.value);
+        showToast(`Mode of payment: ${e.target.value}`);
       });
     }
 
