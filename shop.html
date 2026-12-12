@@ -187,7 +187,7 @@
 <body class="antialiased selection:bg-espresso selection:text-offwhite relative min-h-dvh flex flex-col justify-between overflow-x-hidden">
 
   <!-- Ambient Backdrop -->
-  <div class="fixed inset-0 pointer-events-none overflow-hidden -z-10">
+  <div class="fixed inset-0 pointer-events-none overflow-hidden -z-10" aria-hidden="true">
     <div class="absolute inset-0"
          style="background: linear-gradient(180deg, #6E7462 0%, #6E7462 11%, #999E8D 20%, #C8C8BC 31%, #C8C8BC 69%, #999E8D 80%, #6E7462 89%, #6E7462 100%);"></div>
     <div class="absolute inset-0 pin-dot-texture opacity-70"></div>
@@ -331,7 +331,7 @@
           />
         </div>
 
-        <p id="gmailErrorMsg" class="hidden text-xs text-espresso font-medium px-3 -mt-2">
+        <p id="gmailErrorMsg" role="alert" class="hidden text-xs text-espresso font-medium px-3 -mt-2">
           Please enter a valid @gmail.com address to continue.
         </p>
 
@@ -368,28 +368,28 @@
   </div>
 
   <!-- Bottom Navigation Bar -->
-  <footer class="fixed bottom-3 sm:bottom-5 inset-x-0 z-40 px-3 sm:px-8 pointer-events-none">
+  <footer class="fixed bottom-3 sm:bottom-5 inset-x-0 z-40 px-2.5 sm:px-8 pointer-events-none">
     <nav aria-label="Primary Bottom Navigation"
-         class="pointer-events-auto w-fit max-w-full mx-auto glass-panel rounded-full px-3 sm:px-5 py-2 flex items-center justify-center gap-1.5 sm:gap-2.5 transition-all duration-300 whitespace-nowrap">
+         class="pointer-events-auto w-fit max-w-full mx-auto glass-panel rounded-full px-2 sm:px-5 py-1.5 sm:py-2 flex items-center justify-center gap-1 sm:gap-2.5 transition-all duration-300 whitespace-nowrap">
       <a href="index.html"
-         class="px-3 sm:px-4 py-1.5 rounded-full text-[11px] sm:text-xs uppercase tracking-[0.16em] text-charcoal/85 hover:text-espresso font-medium transition-all duration-300 shrink-0">
+         class="px-2 sm:px-4 py-1.5 rounded-full text-[9.5px] sm:text-xs tracking-[0.08em] sm:tracking-[0.16em] uppercase text-charcoal/85 hover:text-espresso font-medium transition-all duration-300 shrink-0">
         Home
       </a>
       <a href="about.html"
-         class="px-3 sm:px-4 py-1.5 rounded-full text-[11px] sm:text-xs uppercase tracking-[0.16em] text-charcoal/85 hover:text-espresso font-medium transition-all duration-300 shrink-0">
+         class="px-2 sm:px-4 py-1.5 rounded-full text-[9.5px] sm:text-xs tracking-[0.08em] sm:tracking-[0.16em] uppercase text-charcoal/85 hover:text-espresso font-medium transition-all duration-300 shrink-0">
         About
       </a>
       <a href="shop.html" aria-current="page"
-         class="px-3 sm:px-4 py-1.5 rounded-full text-[11px] sm:text-xs uppercase tracking-[0.16em] font-medium transition-all duration-300 bg-espresso text-offwhite shrink-0">
+         class="px-2.5 sm:px-4 py-1.5 rounded-full text-[9.5px] sm:text-xs tracking-[0.08em] sm:tracking-[0.16em] uppercase font-medium transition-all duration-300 bg-espresso text-offwhite shrink-0">
         Shop
       </a>
       <button type="button" id="openBagBtn"
-              class="glass-pill hover:bg-espresso hover:text-offwhite text-charcoal text-[11px] sm:text-xs uppercase tracking-[0.14em] font-medium px-3.5 sm:px-4 py-1.5 rounded-full transition-all duration-300 inline-flex items-center gap-1.5 cursor-pointer shrink-0">
+              class="glass-pill hover:bg-espresso hover:text-offwhite text-charcoal text-[9.5px] sm:text-xs tracking-[0.06em] sm:tracking-[0.14em] uppercase font-medium px-2.5 sm:px-4 py-1.5 rounded-full transition-all duration-300 inline-flex items-center gap-1 cursor-pointer shrink-0">
         <span>Bag</span>
         <span class="opacity-80 font-semibold">(<span id="bagCountBadge">0</span>)</span>
       </button>
       <button type="button" id="openOrdersBtn"
-              class="glass-pill hover:bg-espresso hover:text-offwhite text-charcoal text-[11px] sm:text-xs uppercase tracking-[0.14em] font-medium px-3.5 sm:px-4 py-1.5 rounded-full transition-all duration-300 inline-flex items-center gap-1.5 cursor-pointer shrink-0">
+              class="glass-pill hover:bg-espresso hover:text-offwhite text-charcoal text-[9.5px] sm:text-xs tracking-[0.06em] sm:tracking-[0.14em] uppercase font-medium px-2.5 sm:px-4 py-1.5 rounded-full transition-all duration-300 inline-flex items-center gap-1 cursor-pointer shrink-0">
         <span>Orders</span>
         <span class="opacity-80 font-semibold">(<span id="ordersCountBadge">0</span>)</span>
       </button>
@@ -474,7 +474,7 @@
   </div>
 
   <!-- Toast Notification -->
-  <div id="toast" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 glass-pill bg-cream/95 px-5 py-3 rounded-full text-xs text-charcoal shadow-lg opacity-0 pointer-events-none transition-all duration-300 translate-y-2 flex items-center gap-2.5">
+  <div id="toast" role="status" aria-live="polite" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 glass-pill bg-cream/95 px-5 py-3 rounded-full text-xs text-charcoal shadow-lg opacity-0 pointer-events-none transition-all duration-300 translate-y-2 flex items-center gap-2.5">
     <span class="w-2 h-2 rounded-full bg-espresso"></span>
     <span id="toastMessage">Updated bag</span>
   </div>
